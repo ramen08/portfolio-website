@@ -74,6 +74,16 @@ const portfolioData = {
         }
     ],
     
+    testimonials: [
+        {
+            name: "Matthew C.",
+            company: "Copeland Creative",
+            content: "Ramuel spent three years on our development team and proved indispensable. His reliability and honesty built trust, while his deep technical skill and critical-thinking mindset consistently turned complex problems into elegant solutions. I'd work with him again in a heartbeat.",
+            rating: 5,
+            avatar: "👩‍💼",
+        }
+    ],
+    
     contactInfo: [
         {
             label: "Email",
@@ -188,25 +198,25 @@ function loadProjects() {
         
         projectCard.innerHTML = `
             <div class="relative group overflow-hidden">
-                <img src="${project.image}" alt="${project.title}" class="w-full h-64 object-top object-cover transition-transform duration-500 group-hover:scale-110">
-                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                    <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="text-white border border-white hover:bg-white hover:text-black transform hover:scale-105 transition-all duration-300 px-4 py-2 rounded text-sm">
-                        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <img src="${project.image}" alt="${project.title}" class="w-full h-48 sm:h-64 object-top object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 sm:gap-4">
+                    <a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="text-white border border-white hover:bg-white hover:text-black transform hover:scale-105 transition-all duration-300 px-3 sm:px-4 py-1.5 sm:py-2 rounded text-xs sm:text-sm">
+                        <svg class="w-3 h-3 sm:w-4 sm:h-4 inline mr-1 sm:mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
                         </svg>
                         Live Demo
                     </a>
                 </div>
-                ${project.featured ? '<span class="absolute top-4 left-4 bg-blue-600 text-white animate-pulse px-2 py-1 rounded text-sm">Featured</span>' : ''}
+                ${project.featured ? '<span class="absolute top-3 sm:top-4 left-3 sm:left-4 bg-blue-600 text-white animate-pulse px-2 py-1 rounded text-xs sm:text-sm">Featured</span>' : ''}
             </div>
             
-            <div class="p-6 transform transition-all duration-300 hover:translate-y-[-2px]">
-                <h3 class="text-white text-xl font-bold mb-2">${project.title}</h3>
-                <p class="text-gray-300 text-base mb-4">${project.description}</p>
+            <div class="p-4 sm:p-6 transform transition-all duration-300 hover:translate-y-[-2px]">
+                <h3 class="text-white text-lg sm:text-xl font-bold mb-2">${project.title}</h3>
+                <p class="text-gray-300 text-sm sm:text-base mb-3 sm:mb-4">${project.description}</p>
                 
-                <div class="flex flex-wrap gap-2">
+                <div class="flex flex-wrap gap-1.5 sm:gap-2">
                     ${project.technologies.map((tech, techIndex) => `
-                        <span class="bg-gray-800 text-blue-400 hover:bg-gray-700 transform hover:scale-105 transition-all duration-300 border border-gray-600 px-2 py-1 rounded text-sm animate-fade-in" style="animation-delay: ${(index * 200) + (techIndex * 50)}ms">
+                        <span class="bg-gray-800 text-blue-400 hover:bg-gray-700 transform hover:scale-105 transition-all duration-300 border border-gray-600 px-2 py-1 rounded text-xs sm:text-sm animate-fade-in" style="animation-delay: ${(index * 200) + (techIndex * 50)}ms">
                             ${tech}
                         </span>
                     `).join('')}
@@ -228,16 +238,16 @@ function loadSkills() {
         skillCard.style.animationDelay = `${index * 200}ms`;
         
         skillCard.innerHTML = `
-            <div class="transform transition-all duration-300 hover:translate-y-[-2px] mb-4">
-                <h3 class="text-white text-xl flex items-center gap-2 font-bold">
-                    <div class="w-3 h-3 rounded-full bg-${category.color}-500 animate-pulse"></div>
+            <div class="transform transition-all duration-300 hover:translate-y-[-2px] mb-3 sm:mb-4">
+                <h3 class="text-white text-lg sm:text-xl flex items-center gap-2 font-bold">
+                    <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-${category.color}-500 animate-pulse"></div>
                     ${category.category}
                 </h3>
             </div>
             
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-1.5 sm:gap-2">
                 ${category.skills.map((skill, skillIndex) => `
-                    <span class="bg-gray-800/50 text-gray-300 hover:text-white hover:bg-gray-700/50 transition-all duration-300 border border-gray-600/50 hover:border-gray-500 transform hover:scale-105 animate-fade-in px-2 py-1 rounded text-sm" style="animation-delay: ${(index * 200) + (skillIndex * 50)}ms">
+                    <span class="bg-gray-800/50 text-gray-300 hover:text-white hover:bg-gray-700/50 transition-all duration-300 border border-gray-600/50 hover:border-gray-500 transform hover:scale-105 animate-fade-in px-2 py-1 rounded text-xs sm:text-sm" style="animation-delay: ${(index * 200) + (skillIndex * 50)}ms">
                         ${skill}
                     </span>
                 `).join('')}
@@ -245,6 +255,41 @@ function loadSkills() {
         `;
         
         skillsGrid.appendChild(skillCard);
+    });
+}
+
+// Load testimonials
+function loadTestimonials() {
+    const testimonialsGrid = document.getElementById('testimonials-grid');
+    
+    portfolioData.testimonials.forEach((testimonial, index) => {
+        const testimonialCard = document.createElement('div');
+        testimonialCard.className = `bg-gray-900/50 border border-gray-700 card-hover backdrop-blur-sm transition-all duration-500 hover:shadow-xl hover:shadow-yellow-500/20 animate-fade-in rounded-lg p-6 transform hover:scale-105`;
+        testimonialCard.style.animationDelay = `${index * 200}ms`;
+        
+        // Generate star rating
+        const stars = '★'.repeat(testimonial.rating) + '☆'.repeat(5 - testimonial.rating);
+        
+        testimonialCard.innerHTML = `
+            <div class="mb-6">
+                <div class="flex items-center justify-start mb-4">
+                    <div class="text-yellow-400 text-lg">${stars}</div>
+                </div>
+                
+                <blockquote class="text-gray-300 text-base leading-relaxed italic">
+                    "${testimonial.content}"
+                </blockquote>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-4">
+                <div>
+                    <h4 class="text-white font-bold text-lg">${testimonial.name}</h4>
+                    <p class="text-gray-400 text-sm">${testimonial.company}</p>
+                </div>
+            </div>
+        `;
+        
+        testimonialsGrid.appendChild(testimonialCard);
     });
 }
 
@@ -259,14 +304,14 @@ function loadContactInfo() {
         contactItem.style.animationDelay = `${300 + (index * 100)}ms`;
         
         contactItem.innerHTML = `
-            <div class="p-3 rounded-full bg-blue-600/20 group-hover:bg-blue-600/30 transition-colors">
-                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-2.5 sm:p-3 rounded-full bg-blue-600/20 group-hover:bg-blue-600/30 transition-colors">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${info.icon}"></path>
                 </svg>
             </div>
             <div>
-                <p class="text-gray-400 text-sm">${info.label}</p>
-                <p class="text-white font-medium">${info.value}</p>
+                <p class="text-gray-400 text-xs sm:text-sm">${info.label}</p>
+                <p class="text-white font-medium text-sm sm:text-base">${info.value}</p>
             </div>
         `;
         
@@ -349,8 +394,10 @@ function showNotification(message, type = 'success') {
 function initPortfolio() {
     loadProjects();
     loadSkills();
+    loadTestimonials();
     loadContactInfo();
     handleContactForm();
+    handleMobileMenu();
     
     // Add scroll animations
     const observerOptions = {
@@ -376,4 +423,113 @@ function initPortfolio() {
 document.addEventListener('DOMContentLoaded', initPortfolio);
 
 // Make scrollToProjects globally available
-window.scrollToProjects = scrollToProjects; 
+window.scrollToProjects = scrollToProjects;
+
+// Handle mobile menu toggle
+function handleMobileMenu() {
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const nav = document.querySelector('nav');
+    
+    if (mobileMenuBtn && mobileMenu && nav) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            
+            if (isHidden) {
+                // Show menu with animation
+                mobileMenu.classList.remove('hidden');
+                
+                // Animate nav height
+                nav.style.height = 'auto';
+                
+                // Trigger animation on next frame
+                requestAnimationFrame(() => {
+                    mobileMenu.classList.remove('mobile-menu-enter');
+                    mobileMenu.classList.add('mobile-menu-enter-active');
+                    
+                    // Animate menu items with stagger
+                    const menuItems = mobileMenu.querySelectorAll('a');
+                    menuItems.forEach((item, index) => {
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(10px)';
+                        
+                        setTimeout(() => {
+                            item.style.transition = 'all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 100 + (index * 30));
+                    });
+                });
+                
+                // Remove animation classes after animation completes
+                setTimeout(() => {
+                    mobileMenu.classList.remove('mobile-menu-enter-active');
+                }, 300);
+            } else {
+                // Hide menu with animation - reverse of opening
+                mobileMenu.classList.add('mobile-menu-exit-active');
+                
+                // Fade out menu items
+                const menuItems = mobileMenu.querySelectorAll('a');
+                menuItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.transition = 'all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(-5px)';
+                    }, index * 20);
+                });
+                
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('mobile-menu-exit-active');
+                    mobileMenu.classList.add('mobile-menu-enter');
+                    
+                    // Reset nav height
+                    nav.style.height = '';
+                    
+                    // Reset menu items
+                    menuItems.forEach(item => {
+                        item.style.opacity = '';
+                        item.style.transform = '';
+                        item.style.transition = '';
+                    });
+                }, 300);
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // Hide menu with animation - reverse of opening
+                mobileMenu.classList.add('mobile-menu-exit-active');
+                
+                // Fade out menu items
+                const menuItems = mobileMenu.querySelectorAll('a');
+                menuItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.transition = 'all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                        item.style.opacity = '0';
+                        item.style.transform = 'translateY(-5px)';
+                    }, index * 20);
+                });
+                
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('mobile-menu-exit-active');
+                    mobileMenu.classList.add('mobile-menu-enter');
+                    
+                    // Reset nav height
+                    nav.style.height = '';
+                    
+                    // Reset menu items
+                    menuItems.forEach(item => {
+                        item.style.opacity = '';
+                        item.style.transform = '';
+                        item.style.transition = '';
+                    });
+                }, 300);
+            });
+        });
+    }
+} 
