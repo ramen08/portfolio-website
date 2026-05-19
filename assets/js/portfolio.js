@@ -13,7 +13,7 @@ const portfolioData = {
             title: "The Children's Clinic",
             description: "Built with Elementor and custom doctor selections, this WordPress site delivers a clean design, clear service info, and easy appointment booking for a paediatric clinic.",
             image: "assets/image/the-childrens-clinic.png",
-            technologies: ["WordPress", "PHP", "jQuery", "CSS3", "Elementor, E-commerce"],
+            technologies: ["WordPress", "PHP", "jQuery", "CSS3", "Elementor", "E-commerce"],
             featured: false,
             demoUrl: "https://thechildrensclinic.com.au"
         },
