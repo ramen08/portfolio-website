@@ -5,7 +5,7 @@ const portfolioData = {
             title: "Hutchinson Civil",
             description: "A clean, responsive WordPress site for Hutchinson Civil, highlighting their construction services across NSW and Victoria. Designed for clarity and trust, with strong visuals, service breakdowns, and mobile-friendly performance.",
             image: "assets/image/hutchinson-civil.png",
-            technologies: ["WordPress", "PHP", "Elementor", "SCSS", "MySQL", "javascript"],
+            technologies: ["WordPress", "PHP", "Elementor", "SCSS", "MySQL", "Javascript"],
             featured: true,
             demoUrl: "https://hutchinsoncivil.com.au"
         },
@@ -13,7 +13,7 @@ const portfolioData = {
             title: "The Children's Clinic",
             description: "Built with Elementor and custom doctor selections, this WordPress site delivers a clean design, clear service info, and easy appointment booking for a paediatric clinic.",
             image: "assets/image/the-childrens-clinic.png",
-            technologies: ["WordPress", "PHP", "jQuery", "CSS3", "Elementor"],
+            technologies: ["WordPress", "PHP", "jQuery", "CSS3", "Elementor, E-commerce"],
             featured: false,
             demoUrl: "https://thechildrensclinic.com.au"
         },
