@@ -1,499 +1,1144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ramuel Tolentino - WordPress Developer</title>
-    <meta name="description" content="WordPress Developer Portfolio - Ramuel Tolentino">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
+    <title>Ramuel — Senior Web &amp; WordPress Developer</title>
+    <meta name="description" content="Senior Web &amp; WordPress Developer based in the Philippines with 6+ years building custom WordPress themes, ACF systems, WooCommerce &amp; Shopify stores, and web apps like Ulam IQ.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Ramuel">
+    <meta name="theme-color" content="#0b0c0e">
+
+    <!-- Canonical & Favicon -->
+    <link rel="canonical" href="https://ramueltolentino.vercel.app/">
+    <link rel="icon" type="image/svg+xml" href="assets/image/favicon.svg">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ramuel — Web &amp; WordPress Developer">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://ramueltolentino.vercel.app/">
+    <meta property="og:title" content="Ramuel — Senior Web &amp; WordPress Developer">
+    <meta property="og:description" content="6+ years building custom WordPress sites, ACF architectures, WooCommerce &amp; Shopify storefronts, and practical web tools like Ulam IQ.">
+    <meta property="og:image" content="https://ramueltolentino.vercel.app/assets/image/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ramuel — Senior Web &amp; WordPress Developer, Creator of Ulam IQ">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ramuel — Senior Web &amp; WordPress Developer">
+    <meta name="twitter:description" content="6+ years building custom WordPress sites, ACF architectures, WooCommerce &amp; Shopify storefronts, and practical web tools like Ulam IQ.">
+    <meta name="twitter:image" content="https://ramueltolentino.vercel.app/assets/image/og-card.png">
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "@id": "https://ramueltolentino.vercel.app/#profilepage",
+          "url": "https://ramueltolentino.vercel.app/",
+          "name": "Ramuel — Senior Web & WordPress Developer",
+          "mainEntity": { "@id": "https://ramueltolentino.vercel.app/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://ramueltolentino.vercel.app/#person",
+          "name": "Ramuel",
+          "jobTitle": "Senior Web & WordPress Developer",
+          "url": "https://ramueltolentino.vercel.app/",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "San Pedro, Laguna",
+            "addressCountry": "PH"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/ramuel-t-0b8325188/"
+          ],
+          "knowsAbout": [
+            "WordPress Development",
+            "Custom WordPress Themes",
+            "Advanced Custom Fields (ACF)",
+            "Bricks Builder",
+            "Oxygen Builder",
+            "Elementor Pro",
+            "WooCommerce",
+            "Shopify Liquid",
+            "PHP",
+            "JavaScript",
+            "Tailwind CSS",
+            "Web Performance Optimization"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://ulamiq.onrender.com/#app",
+          "name": "Ulam IQ",
+          "url": "https://ulamiq.onrender.com/",
+          "applicationCategory": "LifestyleApplication",
+          "operatingSystem": "Web",
+          "author": { "@id": "https://ramueltolentino.vercel.app/#person" },
+          "description": "Allergy-safe Filipino household meal planner and palengke budget optimizer with 195 lutong-bahay recipes and deterministic hidden-allergen checks.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "PHP"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Custom Tailwind Config -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Preload Above-the-Fold Flagship Preview -->
+    <link rel="preload" as="image" href="assets/image/ulamiq.jpg">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        'mono': ['JetBrains Mono', 'Monaco', 'Consolas', 'monospace'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Consolas', 'monospace'],
                     },
                     colors: {
-                        'portfolio': {
-                            'dark': '#0a0a0f',
-                            'darker': '#050507',
-                            'blue': '#3b82f6',
-                            'purple': '#8b5cf6',
-                            'gray': '#1f2937',
-                            'lightGray': '#374151'
-                        }
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.6s ease-out',
-                        'slide-up': 'slideUp 0.8s ease-out',
-                        'scale-in': 'scaleIn 0.5s ease-out',
-                        'bounce-in': 'bounceIn 0.6s ease-out'
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        graphite: {
+                            950: '#0b0c0e',
+                            900: '#101215',
+                            850: '#15181c',
+                            800: '#1b1f24'
                         },
-                        slideUp: {
-                            '0%': { opacity: '0', transform: 'translateY(30px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' }
-                        },
-                        scaleIn: {
-                            '0%': { opacity: '0', transform: 'scale(0.9)' },
-                            '100%': { opacity: '1', transform: 'scale(1)' }
-                        },
-                        bounceIn: {
-                            '0%': { transform: 'scale(0.3)', opacity: '0' },
-                            '50%': { transform: 'scale(1.05)', opacity: '0.8' },
-                            '70%': { transform: 'scale(0.9)', opacity: '0.9' },
-                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        signal: {
+                            DEFAULT: '#2dd4bf',
+                            muted: 'rgba(45, 212, 191, 0.12)'
                         }
                     }
                 }
             }
         }
     </script>
-    
+
     <style>
-        body {
-            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
-            min-height: 100vh;
+        :root {
+            color-scheme: dark;
         }
-        
-        .text-gradient {
-            background: linear-gradient(to right, #60a5fa, #a78bfa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+
+        /* Critical anti-FOUC base styles */
+        html, body {
+            background-color: #0b0c0e;
+            color: #f2f2ee;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
         }
-        
-        .glow-effect {
-            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+
+        /* Accessible Skip Link */
+        .skip-link {
+            position: absolute;
+            left: 16px;
+            top: -56px;
+            z-index: 10000;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #f2f2ee;
+            color: #0b0c0e;
+            font-size: 13px;
+            font-weight: 600;
+            transition: top 0.2s ease;
         }
-        
-        .card-hover {
-            transition: all 0.3s ease;
+        .skip-link:focus {
+            top: 16px;
         }
-        
-        .card-hover:hover {
-            transform: scale(1.05);
-            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.1);
+
+        /* Crisp Keyboard Focus Ring */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #2dd4bf;
+            outline-offset: 3px;
         }
-        
-        html {
-            scroll-behavior: smooth;
+
+        /* Subtle tactile film grain overlay (breaks digital flatness) */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.024;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
-        
-        .animate-delay-100 { animation-delay: 100ms; }
-        .animate-delay-200 { animation-delay: 200ms; }
-        .animate-delay-300 { animation-delay: 300ms; }
-        .animate-delay-500 { animation-delay: 500ms; }
-        .animate-delay-700 { animation-delay: 700ms; }
-        .animate-delay-1000 { animation-delay: 1000ms; }
-        
-        /* Mobile menu animations */
-        .mobile-menu-enter {
-            transform: translateY(-100%);
+
+        /* Refined Precision Custom Cursor (Desktop Fine Pointer Only) */
+        @media (pointer: fine) {
+            html.has-custom-cursor,
+            html.has-custom-cursor body,
+            html.has-custom-cursor a,
+            html.has-custom-cursor button,
+            html.has-custom-cursor input,
+            html.has-custom-cursor textarea,
+            html.has-custom-cursor [role="tab"] {
+                cursor: none !important;
+            }
+        }
+
+        #cursor-dot,
+        #cursor-ring,
+        #cursor-pill {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
             opacity: 0;
+            will-change: transform, opacity;
         }
-        
-        .mobile-menu-enter-active {
-            transform: translateY(0);
-            opacity: 1;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        
-        .mobile-menu-exit {
-            transform: translateY(0);
+
+        html.has-custom-cursor.cursor-visible #cursor-dot,
+        html.has-custom-cursor.cursor-visible #cursor-ring {
             opacity: 1;
         }
-        
-        .mobile-menu-exit-active {
-            transform: translateY(-100%);
+
+        #cursor-dot {
+            width: 6px;
+            height: 6px;
+            margin-left: -3px;
+            margin-top: -3px;
+            border-radius: 9999px;
+            background: #f2f2ee;
+            transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, border-radius 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+        }
+
+        #cursor-dot.is-active {
+            background: #2dd4bf;
+        }
+
+        #cursor-dot.is-ibeam {
+            width: 2px;
+            height: 18px;
+            margin-left: -1px;
+            margin-top: -9px;
+            border-radius: 1px;
+            background: #2dd4bf;
+        }
+
+        #cursor-ring {
+            width: 28px;
+            height: 28px;
+            margin-left: -14px;
+            margin-top: -14px;
+            border-radius: 9999px;
+            border: 1px solid rgba(242, 242, 238, 0.32);
+            transition:
+                width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                height 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                margin 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        #cursor-ring.is-interactive {
+            width: 40px;
+            height: 40px;
+            margin-left: -20px;
+            margin-top: -20px;
+            border-color: rgba(45, 212, 191, 0.65);
+            background: rgba(45, 212, 191, 0.06);
+        }
+
+        #cursor-ring.is-pressed {
+            width: 22px;
+            height: 22px;
+            margin-left: -11px;
+            margin-top: -11px;
+            border-color: rgba(45, 212, 191, 0.9);
+        }
+
+        /* Offset Floating Action Tag — never covers what you're looking at */
+        #cursor-pill {
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: rgba(16, 18, 21, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: #f2f2ee;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            transition: opacity 0.18s ease;
+            white-space: nowrap;
+        }
+
+        html.has-custom-cursor.cursor-visible #cursor-pill.is-shown {
+            opacity: 1;
+        }
+
+        /* Thin Neutral Scroll Progress Line */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 100%;
+            z-index: 60;
+            transform-origin: left center;
+            transform: scaleX(0);
+            background: #2dd4bf;
+            pointer-events: none;
+        }
+
+        /* Hairline Architectural Surface Card */
+        .surface-card {
+            position: relative;
+            background: #101215;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+        }
+
+        .surface-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
             opacity: 0;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: opacity 0.3s ease;
+            background: radial-gradient(
+                460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(255, 255, 255, 0.045),
+                transparent 65%
+            );
+            z-index: 1;
         }
+
+        .surface-card:hover::before {
+            opacity: 1;
+        }
+
+        .surface-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .surface-card:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        /* Calm Breathing Status Dot (Single restrained pulse on page) */
+        @keyframes calmPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.88); }
+        }
+        .status-dot {
+            animation: calmPulse 3.2s ease-in-out infinite;
+        }
+
+        /* Entrance & Scroll Reveal Choreography */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 14px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .intro-step {
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .step-1 { animation-delay: 40ms; }
+        .step-2 { animation-delay: 110ms; }
+        .step-3 { animation-delay: 180ms; }
+        .step-4 { animation-delay: 250ms; }
+
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 16px, 0);
+            transition:
+                opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .card-enter {
+            animation: fadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .magnetic-btn {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-link.is-active {
+            color: #f2f2ee;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .intro-step, .reveal, .card-enter {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0b0c0e; }
+        ::-webkit-scrollbar-thumb { background: #23272e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #343942; }
     </style>
 </head>
-<body class="bg-gray-900 text-white font-sans">
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 border-b border-gray-700/50 transition-all duration-300 ease-out max-h-[65px]">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="flex items-center justify-between h-16">
-                <div class="text-xl font-bold text-gradient">
-                    Ramuel Tolentino
-                </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#projects" class="text-gray-300 hover:text-white transition-colors duration-300">Projects</a>
-                    <a href="#skills" class="text-gray-300 hover:text-white transition-colors duration-300">Skills</a>
-                    <a href="#testimonials" class="text-gray-300 hover:text-white transition-colors duration-300">Testimonials</a>
-                    <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-300">Contact</a>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="md:hidden hidden bg-gray-900/95 backdrop-blur-sm border-t border-gray-700/50 mobile-menu-enter transition-all duration-300 ease-out">
-            <div class="px-4 py-4 space-y-4">
-                <a href="#projects" class="block text-gray-300 hover:text-white transition-colors duration-300">Projects</a>
-                <a href="#skills" class="block text-gray-300 hover:text-white transition-colors duration-300">Skills</a>
-                <a href="#web-design" class="block text-gray-300 hover:text-white transition-colors duration-300">Design</a>
-                <a href="#testimonials" class="block text-gray-300 hover:text-white transition-colors duration-300">Testimonials</a>
-                <a href="#contact" class="block text-gray-300 hover:text-white transition-colors duration-300">Contact</a>
-            </div>
-        </div>
-    </nav>
+<body class="antialiased selection:bg-teal-400/25 selection:text-teal-200">
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center px-4 py-4 relative overflow-hidden">
-        <!-- Background gradient effects -->
-        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-purple-500/10 animate-pulse"></div>
-        <div class="absolute top-1/4 left-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-blue-500/5 rounded-full blur-3xl animate-pulse"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-48 h-48 sm:w-96 sm:h-96 bg-purple-500/5 rounded-full blur-3xl animate-pulse"></div>
-        
-        <div class="max-w-4xl mx-auto text-center relative z-10 px-2 sm:px-4">
-            <div class="animate-fade-in">
-                <h1 class="text-4xl sm:text-6xl md:text-8xl font-bold mb-4 sm:mb-6 animate-slide-up">
-                    <span class="text-gradient animate-pulse">WordPress</span>
-                    <br>
-                    <span class="text-white">Developer</span>
-                </h1>
-                
-                <p class="text-lg sm:text-xl md:text-2xl text-gray-300 mb-6 sm:mb-8 max-w-2xl mx-auto animate-fade-in animate-delay-300 px-2">
-                    Creating attractive and interactive websites with custom WordPress themes and proficient development
-                </p>
-                
-                <div class="font-mono text-blue-400 text-base sm:text-lg mb-8 sm:mb-12 animate-fade-in animate-delay-500">
-                    &lt;<span class="text-purple-400">WordPressDeveloper</span> /&gt;
-                </div>
-                
-                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-8 sm:mb-12 animate-fade-in animate-delay-700">
-                    <button onclick="scrollToProjects()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-2.5 sm:py-3 text-base sm:text-lg rounded-lg transition-all duration-300 glow-effect hover:scale-105 transform w-full sm:w-auto">
-                        View My Work
-                    </button>
-                    
-                    <div class="flex gap-3 sm:gap-4">
-                        <a href="mailto:ramueltolentino@gmail.com" class="border border-gray-600 text-gray-300 hover:text-white hover:border-blue-400 hover:scale-110 transform transition-all duration-300 p-2.5 sm:p-3 rounded">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                            </svg>
-                        </a>
-                        <a href="tel:+639471747470" class="border border-gray-600 text-gray-300 hover:text-white hover:border-blue-400 hover:scale-110 transform transition-all duration-300 p-2.5 sm:p-3 rounded">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-                            </svg>
-                        </a>
-                        <!--
-                        <a href="https://www.linkedin.com/in/ramuel-tolentino-0b8325188/" target="_blank" rel="noopener noreferrer" class="border border-gray-600 text-gray-300 hover:text-white hover:border-blue-400 hover:scale-110 transform transition-all duration-300 p-2.5 sm:p-3 rounded">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                            </svg>
-                        </a>
-                        -->
-                    </div>
-                </div>
-                
-                <div class="animate-bounce animate-delay-1000">
-                    <svg onclick="scrollToProjects()" class="w-6 h-6 sm:w-8 sm:h-8 text-gray-400 mx-auto cursor-pointer hover:text-blue-400 transition-colors hover:scale-125 transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Scroll Progress Line -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Tactile Film Grain -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Custom Precision Cursor + Offset Action Pill -->
+    <div id="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
+    <div id="cursor-pill" aria-hidden="true"></div>
+
+    <!-- Subtle Top Ambient Light (Single neutral-warm wash, no neon blobs) -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 h-[420px] z-0 bg-[radial-gradient(65%_75%_at_50%_0%,rgba(255,255,255,0.045),transparent_100%)]" aria-hidden="true"></div>
+
+    <!-- Sticky Editorial Header -->
+    <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-graphite-950/85 backdrop-blur-md">
+        <nav aria-label="Primary" class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Wordmark -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span class="w-2 h-2 rounded-full bg-signal status-dot" aria-hidden="true"></span>
+                <span class="font-display font-bold text-base tracking-tight text-[#f2f2ee]">Ramuel</span>
+                <span class="hidden sm:inline text-zinc-600">/</span>
+                <span class="hidden sm:inline font-mono text-xs text-zinc-400">Web &amp; WordPress Developer</span>
+            </a>
+
+            <!-- Center Navigation -->
+            <div class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-zinc-400">
+                <a href="#spotlight" data-nav-section="spotlight" class="nav-link hover:text-white transition-colors">Ulam IQ</a>
+                <a href="#projects" data-nav-section="projects" class="nav-link hover:text-white transition-colors">Client Work</a>
+                <a href="#experience" data-nav-section="experience" class="nav-link hover:text-white transition-colors">Experience</a>
+                <a href="#skills" data-nav-section="skills" class="nav-link hover:text-white transition-colors">Stack</a>
+                <a href="#testimonials" data-nav-section="testimonials" class="nav-link hover:text-white transition-colors">Reference</a>
+                <a href="#contact" data-nav-section="contact" class="nav-link hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="hidden md:flex items-center gap-2.5">
+                <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" class="magnetic-btn w-9 h-9 rounded-lg border border-white/10 hover:border-white/25 text-zinc-400 hover:text-white flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
                     </svg>
-                </div>
+                </a>
+                <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor-label="Open PDF ↗" class="magnetic-btn px-3.5 py-2 rounded-lg border border-white/12 hover:border-white/25 text-zinc-200 text-xs font-medium flex items-center gap-1.5">
+                    <span>Resume</span>
+                    <span class="font-mono text-[11px] text-zinc-400">↗</span>
+                </a>
+                <a href="#contact" class="magnetic-btn px-3.5 py-2 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-xs">
+                    Get in touch
+                </a>
             </div>
-        </div>
-    </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-12 sm:py-20 px-4">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 animate-slide-up">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-                    Featured <span class="text-gradient">Projects</span>
-                </h2>
-                <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto px-2">
-                    WordPress websites and custom themes developed with modern technologies
-                </p>
+            <!-- Mobile Controls -->
+            <div class="flex items-center gap-2 md:hidden">
+                <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="w-9 h-9 rounded-lg border border-white/10 text-zinc-300 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                    </svg>
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="w-9 h-9 rounded-lg border border-white/10 text-zinc-200 flex items-center justify-center">
+                    <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" id="projects-grid">
-                <!-- Projects will be loaded by JavaScript -->
-            </div>
-        </div>
-    </section>
+        </nav>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-12 sm:py-20 px-4 bg-gray-900/30">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 animate-slide-up">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-                    Technical <span class="text-gradient">Skills</span>
-                </h2>
-                <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto px-2">
-                    Technologies and tools I use to create exceptional WordPress experiences
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" id="skills-grid">
-                <!-- Skills will be loaded by JavaScript -->
-            </div>
-            
-            <div class="mt-12 sm:mt-16 text-center animate-fade-in animate-delay-700">
-                <div class="font-mono text-gray-400 text-base sm:text-lg">
-                    <span class="text-blue-400">const</span>
-                    <span class="text-purple-400">developer</span>
-                    <span class="text-gray-300">=</span>
-                    <span class="text-green-400">"Always learning, always growing"</span>
-                    <span class="text-gray-300">;</span>
-                </div>
-            </div>
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-graphite-950 px-4 py-4 space-y-1">
+            <a href="#spotlight" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-100 hover:bg-white/5">Ulam IQ (Product)</a>
+            <a href="#projects" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5">Client Work</a>
+            <a href="#experience" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5">Experience &amp; Education</a>
+            <a href="#skills" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5">Technical Stack</a>
+            <a href="#testimonials" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5">Client Reference</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/5">Contact</a>
+            <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-signal hover:bg-white/5">View Resume (PDF) ↗</a>
         </div>
-    </section>
+    </header>
 
-    <!-- Web Design Section 
-    <section id="web-design" class="py-12 sm:py-20 px-4">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 animate-slide-up">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-                    Web <span class="text-gradient">Design</span>
-                </h2>
-                <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto px-2">
-                    UI/UX designs and prototypes created with modern design tools
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
-                
-                <div class="bg-gray-900/50 border border-gray-700 backdrop-blur-sm animate-fade-in transform hover:scale-105 transition-all duration-500 rounded-lg p-6 sm:p-8">
-                    <div class="mb-6">
-                        <h3 class="text-white text-xl sm:text-2xl font-bold mb-2">Design Portfolio</h3>
-                        <p class="text-gray-300 text-sm sm:text-base">
-                            Explore my design work including wireframes, mockups, and interactive prototypes.
-                        </p>
-                    </div>
-                    
-                    <div class="space-y-4">
-                        <div class="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg border border-gray-600 hover:border-blue-500 transition-all duration-300">
-                            <div class="flex-shrink-0">
-                                <svg class="w-8 h-8 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                </svg>
-                            </div>
-                            <div class="flex-1">
-                                <h4 class="text-white font-semibold">ICS Design</h4>
-                                <p class="text-gray-400 text-sm">Interactive prototype and UI/UX design</p>
-                            </div>
-                            <a href="https://www.figma.com/proto/9NmCyCLgm7mi0irbsCG7iB/Web-Design?node-id=65-612&t=EKsocpM3V0kPpzqg-1" target="_blank" rel="noopener noreferrer" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-all duration-300 hover:scale-105 transform text-sm font-medium">
-                                View Design
-                            </a>
-                        </div>
-                        
-                        <div class="flex items-center space-x-3 p-4 bg-gray-800/50 rounded-lg border border-gray-600 hover:border-blue-500 transition-all duration-300">
-                            <div class="flex-shrink-0">
-                                <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                                </svg>
-                            </div>
-                            <div class="flex-1">
-                                <h4 class="text-white font-semibold">ME Design</h4>
-                                <p class="text-gray-400 text-sm">Interactive prototype and UI/UX design</p>
-                            </div>
-                            <a href="https://www.figma.com/proto/9NmCyCLgm7mi0irbsCG7iB/Web-Design?node-id=70-1607&t=EKsocpM3V0kPpzqg-1" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-all duration-300 hover:scale-105 transform text-sm font-medium">
-                                View Design
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                
-                <div class="space-y-6 sm:space-y-8">
-                    <div class="bg-gray-900/50 border border-gray-700 backdrop-blur-sm animate-fade-in transform hover:scale-105 transition-all duration-500 animate-delay-200 rounded-lg p-6 sm:p-8">
-                        <div class="mb-6">
-                            <h3 class="text-white text-xl sm:text-2xl font-bold mb-2">Design Process</h3>
-                            <p class="text-gray-300 text-sm sm:text-base">
-                                My approach to creating user-centered designs that solve real problems.
-                            </p>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <div class="flex items-start space-x-3">
-                                <div class="flex-shrink-0 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold">1</div>
-                                <div>
-                                    <h4 class="text-white font-semibold">Research & Discovery</h4>
-                                    <p class="text-gray-400 text-sm">Understanding user needs and project requirements</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start space-x-3">
-                                <div class="flex-shrink-0 w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center text-white text-sm font-bold">2</div>
-                                <div>
-                                    <h4 class="text-white font-semibold">Wireframing</h4>
-                                    <p class="text-gray-400 text-sm">Creating layout structures and user flows</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start space-x-3">
-                                <div class="flex-shrink-0 w-8 h-8 bg-green-600 rounded-full flex items-center justify-center text-white text-sm font-bold">3</div>
-                                <div>
-                                    <h4 class="text-white font-semibold">Visual Design</h4>
-                                    <p class="text-gray-400 text-sm">Crafting beautiful, functional interfaces</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start space-x-3">
-                                <div class="flex-shrink-0 w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center text-white text-sm font-bold">4</div>
-                                <div>
-                                    <h4 class="text-white font-semibold">Prototyping</h4>
-                                    <p class="text-gray-400 text-sm">Building interactive prototypes for testing</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="text-center animate-fade-in animate-delay-700">
-                        <div class="font-mono text-gray-400 text-base sm:text-lg">
-                            <span class="text-blue-400">function</span>
-                            <span class="text-purple-400">createDesign</span>
-                            <span class="text-gray-300">() {</span>
-                            <br>
-                            <span class="text-gray-300 ml-4">return</span>
-                            <span class="text-green-400">"User-centered solutions"</span>
-                            <span class="text-gray-300">;</span>
-                            <br>
-                            <span class="text-gray-300">}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
+    <main id="main-content" class="relative z-10">
+        <!-- HERO SECTION -->
+        <section id="top" class="pt-14 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 border-b border-white/[0.07]">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="py-12 sm:py-20 px-4">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 animate-slide-up">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-                    Client <span class="text-gradient">Testimonials</span>
-                </h2>
-                <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto px-2">
-                    What clients say about working with me on their WordPress projects
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 gap-6 sm:gap-8" id="testimonials-grid">
-                <!-- Testimonials will be loaded by JavaScript -->
-            </div>
-            
-            <div class="mt-12 sm:mt-16 text-center animate-fade-in animate-delay-700">
-                <div class="font-mono text-gray-400 text-base sm:text-lg">
-                    <span class="text-blue-400">console</span>
-                    <span class="text-gray-300">.</span>
-                    <span class="text-purple-400">log</span>
-                    <span class="text-gray-300">(</span>
-                    <span class="text-green-400">"Happy clients = Successful projects"</span>
-                    <span class="text-gray-300">);</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-12 sm:py-20 px-4">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 animate-slide-up">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
-                    Get In <span class="text-gradient">Touch</span>
-                </h2>
-                <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto px-2">
-                    Let's discuss your next WordPress project and bring your ideas to life
-                </p>
-            </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
-                <!-- Contact Form -->
-                <div class="bg-gray-900/50 border border-gray-700 backdrop-blur-sm animate-fade-in transform hover:scale-105 transition-all duration-500 rounded-lg p-6 sm:p-8">
-                    <div class="mb-6">
-                        <h3 class="text-white text-xl sm:text-2xl font-bold mb-2">Send a Message</h3>
-                        <p class="text-gray-300 text-sm sm:text-base">
-                            I'd love to hear about your WordPress project. Let's build something amazing together.
-                        </p>
+                <!-- Left Editorial Column (8 cols) -->
+                <div class="lg:col-span-8 min-w-0">
+                    <div class="intro-step step-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-zinc-400 mb-6">
+                        <span class="text-signal">●</span>
+                        <span>Available for remote roles &amp; select builds</span>
+                        <span class="hidden sm:inline text-zinc-600">·</span>
+                        <span class="text-zinc-500 sm:text-zinc-400">San Pedro, Laguna, PH (GMT+8)</span>
                     </div>
-                    
-                    <form id="contact-form" class="space-y-4 sm:space-y-6">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="space-y-2 animate-fade-in animate-delay-200">
-                                <label for="name" class="block text-gray-300 text-sm sm:text-base">Name</label>
-                                <input id="name" name="name" required class="w-full bg-gray-800 border border-gray-600 text-white focus:border-blue-500 transition-all duration-300 hover:border-gray-500 rounded px-3 sm:px-4 py-2 text-sm sm:text-base" placeholder="Your name">
-                            </div>
-                            <div class="space-y-2 animate-fade-in animate-delay-300">
-                                <label for="email" class="block text-gray-300 text-sm sm:text-base">Email</label>
-                                <input id="email" name="email" type="email" required class="w-full bg-gray-800 border border-gray-600 text-white focus:border-blue-500 transition-all duration-300 hover:border-gray-500 rounded px-3 sm:px-4 py-2 text-sm sm:text-base" placeholder="your.email@example.com">
-                            </div>
-                        </div>
-                        
-                        <div class="space-y-2 animate-fade-in animate-delay-500">
-                            <label for="subject" class="block text-gray-300 text-sm sm:text-base">Subject</label>
-                            <input id="subject" name="subject" required class="w-full bg-gray-800 border border-gray-600 text-white focus:border-blue-500 transition-all duration-300 hover:border-gray-500 rounded px-3 sm:px-4 py-2 text-sm sm:text-base" placeholder="WordPress project discussion">
-                        </div>
-                        
-                        <div class="space-y-2 animate-fade-in animate-delay-500">
-                            <label for="message" class="block text-gray-300 text-sm sm:text-base">Message</label>
-                            <textarea id="message" name="message" required rows="5" class="w-full bg-gray-800 border border-gray-600 text-white focus:border-blue-500 resize-none transition-all duration-300 hover:border-gray-500 rounded px-3 sm:px-4 py-2 text-sm sm:text-base" placeholder="Tell me about your WordPress project..."></textarea>
-                        </div>
-                        
-                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 sm:py-3 text-base sm:text-lg rounded-lg transition-all duration-300 glow-effect hover:scale-105 transform animate-fade-in animate-delay-700">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+
+                    <h1 class="intro-step step-2 font-display font-bold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-[-0.03em] text-[#f2f2ee] mb-6">
+                        Senior Web &amp; WordPress Developer.
+                        <span class="block text-zinc-400 font-semibold mt-1.5">Custom themes, stores, and practical web apps.</span>
+                    </h1>
+
+                    <p class="intro-step step-3 text-zinc-300 text-base sm:text-[17px] leading-[1.7] max-w-2xl mb-8">
+                        Over the past six years I've built and maintained production sites for Australian and US clients using custom PHP/ACF themes, Bricks, Oxygen, Elementor Pro, WooCommerce, and Shopify. Outside client work, I design and ship standalone web tools like <a href="#spotlight" class="text-[#f2f2ee] underline decoration-white/30 underline-offset-4 hover:decoration-signal transition-colors">Ulam IQ</a>.
+                    </p>
+
+                    <div class="intro-step step-4 flex flex-wrap items-center gap-3">
+                        <a href="#projects" class="magnetic-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-sm">
+                            <span>View selected work</span>
+                            <span aria-hidden="true">↓</span>
+                        </a>
+
+                        <a href="assets/Ramuel_Tolentino_Resume.pdf" download="Ramuel_Tolentino_Developer_Resume.pdf" data-cursor-label="Download PDF" class="magnetic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 hover:border-white/30 bg-white/[0.02] hover:bg-white/[0.05] text-zinc-200 font-medium text-sm">
+                            <span>Download resume</span>
+                            <span class="font-mono text-xs text-zinc-400">.pdf</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/10 hover:border-white/25 text-zinc-300 hover:text-white text-sm">
+                            <svg class="w-4 h-4 text-zinc-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
                             </svg>
-                            Send Message
-                        </button>
-                    </form>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
                 </div>
-                
-                <!-- Contact Info -->
-                <div class="space-y-6 sm:space-y-8">
-                    <div class="bg-gray-900/50 border border-gray-700 backdrop-blur-sm animate-fade-in transform hover:scale-105 transition-all duration-500 animate-delay-200 rounded-lg p-6 sm:p-8">
-                        <div class="mb-6">
-                            <h3 class="text-white text-xl sm:text-2xl font-bold mb-2">Let's Connect</h3>
-                            <p class="text-gray-300 text-sm sm:text-base">
-                                Available for WordPress projects and development opportunities.
-                            </p>
+
+                <!-- Right Practice Ledger Card (4 cols) -->
+                <aside aria-label="At a glance" class="intro-step step-3 lg:col-span-4 min-w-0 surface-card rounded-2xl p-6">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 pb-4 border-b border-white/[0.07]">
+                        At a glance
+                    </div>
+
+                    <dl class="divide-y divide-white/[0.07] text-sm">
+                        <div class="py-3.5 flex items-baseline justify-between gap-4">
+                            <dt class="text-zinc-400">Commercial experience</dt>
+                            <dd class="font-mono font-medium text-[#f2f2ee]" data-count-target="6" data-count-suffix="+ yrs">6+ yrs</dd>
                         </div>
-                        
-                        <div class="space-y-4 sm:space-y-6" id="contact-info">
-                            <!-- Contact info will be loaded by JavaScript -->
+                        <div class="py-3.5 flex items-baseline justify-between gap-4">
+                            <dt class="text-zinc-400">Speed optimization gains</dt>
+                            <dd class="font-mono font-medium text-signal" data-count-target="40" data-count-prefix="Up to " data-count-suffix="%">Up to 40%</dd>
+                        </div>
+                        <div class="py-3.5 flex items-baseline justify-between gap-4">
+                            <dt class="text-zinc-400">Recent agency role</dt>
+                            <dd class="text-zinc-200 text-right">Copeland Creative (AU)</dd>
+                        </div>
+                        <div class="py-3.5 flex items-baseline justify-between gap-4">
+                            <dt class="text-zinc-400">Shipped web product</dt>
+                            <dd class="text-right">
+                                <a href="#spotlight" class="font-medium text-[#f2f2ee] hover:text-signal transition-colors">Ulam IQ →</a>
+                            </dd>
+                        </div>
+                    </dl>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- 01 / SELECTED WORK -->
+        <section id="projects" aria-labelledby="heading-projects" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.07]">
+            <div class="max-w-6xl mx-auto">
+
+                <!-- Header & Filter Controls -->
+                <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+                    <div>
+                        <div class="font-mono text-xs text-zinc-500 mb-2">01 — Selected Work</div>
+                        <h2 id="heading-projects" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                            Products &amp; client builds
+                        </h2>
+                        <p class="text-zinc-400 text-sm sm:text-base mt-1.5 max-w-xl">
+                            A mix of self-built web software and commercial WordPress, WooCommerce, and Shopify sites shipped for Australian and US businesses.
+                        </p>
+                    </div>
+
+                    <!-- Accessible Filter Tabs -->
+                    <div role="tablist" aria-label="Filter projects by platform" id="project-filters" class="flex flex-wrap gap-1.5">
+                        <button type="button" role="tab" aria-selected="true" aria-controls="projects-grid" data-filter="all" class="filter-tab px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 bg-[#f2f2ee] text-graphite-950 border-[#f2f2ee]">
+                            <span>All</span><span class="font-mono text-[11px] text-zinc-700">8</span>
+                        </button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="webapp" class="filter-tab px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                            <span>Web Apps</span><span class="font-mono text-[11px] text-zinc-500">1</span>
+                        </button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="wordpress" class="filter-tab px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                            <span>WordPress</span><span class="font-mono text-[11px] text-zinc-500">5</span>
+                        </button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="ecommerce" class="filter-tab px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                            <span>Shopify &amp; Woo</span><span class="font-mono text-[11px] text-zinc-500">3</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="filter-status" class="sr-only" aria-live="polite">Showing all 8 projects.</p>
+
+                <!-- FLAGSHIP PRODUCT CASE STUDY: ULAM IQ -->
+                <article id="spotlight" class="surface-card reveal rounded-2xl p-6 sm:p-8 lg:p-10 mb-8 scroll-mt-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                        <!-- Left Narrative (5 cols) -->
+                        <div class="lg:col-span-5 min-w-0 space-y-5">
+                            <div class="flex items-center gap-2.5 font-mono text-xs">
+                                <span class="px-2.5 py-0.5 rounded bg-signal/15 text-signal border border-signal/30">Product Spotlight</span>
+                                <span class="text-zinc-500">Web App · Open Beta</span>
+                            </div>
+
+                            <div>
+                                <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                                    Ulam IQ
+                                </h3>
+                                <p class="text-zinc-400 text-xs sm:text-sm font-mono mt-1">
+                                    Allergy-safe Filipino meal planner &amp; palengke budget tool
+                                </p>
+                            </div>
+
+                            <p class="text-zinc-300 text-sm sm:text-[15px] leading-relaxed">
+                                Filipino dishes often hide shrimp paste, fish sauce, soy, or wheat inside everyday condiments. I built Ulam IQ to help households plan 7- or 14-day menus across 195 lutong-bahay recipes and 26 Handaan party trays using deterministic allergen rules and live palengke vs. supermarket ₱ pricing.
+                            </p>
+
+                            <!-- Concise Spec Ledger -->
+                            <ul class="border-y border-white/[0.08] divide-y divide-white/[0.06] text-xs sm:text-[13px] text-zinc-300">
+                                <li class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                                    <span class="text-zinc-400">Safety engine</span>
+                                    <span class="font-mono text-zinc-200 sm:text-right">11 hard-block allergens + PNG Safe Cards</span>
+                                </li>
+                                <li class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                                    <span class="text-zinc-400">Budgeting</span>
+                                    <span class="font-mono text-zinc-200 sm:text-right">DA Palengke &amp; supermarket tiers + pantry check</span>
+                                </li>
+                                <li class="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                                    <span class="text-zinc-400">Architecture</span>
+                                    <span class="font-mono text-zinc-200 sm:text-right">Local-first browser JSON · EN &amp; Taglish UI</span>
+                                </li>
+                            </ul>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <a href="https://ulamiq.onrender.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Launch app ↗" class="magnetic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-xs sm:text-sm">
+                                    <span>Open Ulam IQ</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://ulamiq.onrender.com/recipes" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-white/12 hover:border-white/25 text-zinc-300 hover:text-white text-xs sm:text-sm">
+                                    <span>Browse 195-recipe index</span>
+                                    <span class="font-mono text-xs text-zinc-500">↗</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Browser Frame (7 cols) -->
+                        <div class="lg:col-span-7 min-w-0">
+                            <a href="https://ulamiq.onrender.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Launch app ↗" class="block group rounded-xl overflow-hidden border border-white/12 bg-graphite-950 shadow-2xl">
+                                <div class="flex items-center justify-between px-3.5 py-2 bg-graphite-850 border-b border-white/[0.08]">
+                                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                                    </div>
+                                    <span class="font-mono text-[11px] text-zinc-400">ulamiq.onrender.com</span>
+                                    <span class="font-mono text-[11px] text-zinc-500 group-hover:text-zinc-200 transition-colors">Live ↗</span>
+                                </div>
+                                <div class="overflow-hidden bg-zinc-900">
+                                    <img
+                                        src="assets/image/ulamiq.jpg"
+                                        alt="Ulam IQ interface displaying Filipino dinner recommendations, pantry readiness bars, per-serving peso costs, and household allergy rules"
+                                        width="1024"
+                                        height="640"
+                                        fetchpriority="high"
+                                        decoding="async"
+                                        class="w-full h-auto object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                                    >
+                                </div>
+                            </a>
+                        </div>
+
+                    </div>
+                </article>
+
+                <!-- PRE-RENDERED CLIENT PROJECTS GRID (SEO-indexable on first byte; filtered in-place by JS) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+
+                    <!-- 1. Hutchinson Civil -->
+                    <article data-category="wordpress" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-7">
+                        <div>
+                            <a href="https://hutchinsoncivil.com.au/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
+                                <img src="assets/image/hutchinson-civil.jpg" alt="Hutchinson Civil WordPress website homepage showing civil construction projects across NSW and Victoria" width="1280" height="731" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                            </a>
+                            <div class="p-6 pb-4">
+                                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
+                                    <span>WordPress · Civil Engineering (AU)</span>
+                                    <span>hutchinsoncivil.com.au ↗</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
+                                    <a href="https://hutchinsoncivil.com.au/" target="_blank" rel="noopener noreferrer">Hutchinson Civil</a>
+                                </h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Company site for an Australian civil contractor operating across NSW and Victoria. Built responsive service templates, capability breakdowns, and project galleries tuned for fast mobile loading on job sites.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">WordPress</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Elementor Pro</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">PHP</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">SCSS</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">JavaScript</span>
+                        </div>
+                    </article>
+
+                    <!-- 2. The Meat Store -->
+                    <article data-category="ecommerce" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-5">
+                        <div>
+                            <a href="https://themeatstore.com.au/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit store ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
+                                <img src="assets/image/the-meat-store.jpg" alt="The Meat Store Sydney Shopify storefront featuring category navigation, store pickup selector, and grass-fed meat collections" width="1024" height="682" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                            </a>
+                            <div class="p-6 pb-4">
+                                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
+                                    <span>Shopify · Retail &amp; Same-Day Delivery (AU)</span>
+                                    <span>themeatstore.com.au ↗</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
+                                    <a href="https://themeatstore.com.au/" target="_blank" rel="noopener noreferrer">The Meat Store</a>
+                                </h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    High-volume Shopify storefront for a Sydney butcher with Caringbah and Bondi Junction locations. Supports same-day delivery cutoffs, Click &amp; Collect store switching, and visual cut navigation.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Shopify</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Liquid</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">SCSS</span>
+                        </div>
+                    </article>
+
+                    <!-- 3. The Children's Clinic -->
+                    <article data-category="wordpress" data-extra-categories="ecommerce" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-5">
+                        <div>
+                            <a href="https://thechildrensclinic.com.au/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
+                                <img src="assets/image/the-childrens-clinic.jpg" alt="The Children's Clinic paediatric healthcare website built on WordPress and WooCommerce" width="1280" height="731" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                            </a>
+                            <div class="p-6 pb-4">
+                                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
+                                    <span>WordPress &amp; WooCommerce · Healthcare (AU)</span>
+                                    <span>thechildrensclinic.com.au ↗</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
+                                    <a href="https://thechildrensclinic.com.au/" target="_blank" rel="noopener noreferrer">The Children's Clinic</a>
+                                </h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Paediatric clinic site in Sydney built with custom doctor-selection logic, clear specialist directories, and WooCommerce booking/payment integration for parents scheduling appointments.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">WordPress</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">WooCommerce</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Custom Doctor Picker</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">PHP</span>
+                        </div>
+                    </article>
+
+                    <!-- 4. Worldstone -->
+                    <article data-category="wordpress" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-7">
+                        <div>
+                            <a href="https://worldstone.com.au/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
+                                <img src="assets/image/worldstone.jpg" alt="Worldstone custom WordPress theme displaying architectural natural stone slab collections" width="1280" height="731" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                            </a>
+                            <div class="p-6 pb-4">
+                                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
+                                    <span>Custom WordPress Theme · Architectural Surfaces (AU)</span>
+                                    <span>worldstone.com.au ↗</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
+                                    <a href="https://worldstone.com.au/" target="_blank" rel="noopener noreferrer">Worldstone</a>
+                                </h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Scratch-built WordPress theme powered by Advanced Custom Fields (ACF) for an Australian natural stone importer. Structured custom post types and slab categories so staff manage stock cleanly from wp-admin.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Custom Theme</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">ACF</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">PHP &amp; MySQL</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">SCSS</span>
+                        </div>
+                    </article>
+
+                    <!-- 5. Eat Like a Bandit -->
+                    <article data-category="ecommerce" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4">
+                        <div>
+                            <a href="https://eatlikeabandit.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit store ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
+                                <img src="assets/image/bandit-cheese.jpg" alt="Eat Like a Bandit Shopify storefront for artisanal plant-based cheeses" width="1280" height="729" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                            </a>
+                            <div class="p-6 pb-4">
+                                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400 mb-2">
+                                    <span>Shopify · Food Brand</span>
+                                    <span>↗</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
+                                    <a href="https://eatlikeabandit.com/" target="_blank" rel="noopener noreferrer">Eat Like a Bandit</a>
+                                </h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Direct-to-consumer Shopify store for a plant-based cheese maker, built with custom Liquid product sections and straightforward cart-to-checkout flow.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Shopify</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Liquid</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">SCSS</span>
+                        </div>
+                    </article>
+
+                    <!-- 6. Aurix Systems -->
+                    <article data-category="wordpress" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4">
+                        <div>
+                            <a href="https://aurixsystems.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
+                                <img src="assets/image/aurix-systems.jpg" alt="Aurix Systems corporate WordPress website" width="1280" height="731" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                            </a>
+                            <div class="p-6 pb-4">
+                                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400 mb-2">
+                                    <span>WordPress · B2B Tech</span>
+                                    <span>↗</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
+                                    <a href="https://aurixsystems.com/" target="_blank" rel="noopener noreferrer">Aurix Systems</a>
+                                </h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Corporate WordPress build using customized Divi modules and SCSS overrides to match brand guidelines while keeping layouts clean on mobile.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">WordPress</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Divi</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">SCSS</span>
+                        </div>
+                    </article>
+
+                    <!-- 7. Vaxcyte -->
+                    <article data-category="wordpress" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4">
+                        <div>
+                            <a href="https://vaxcyte.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
+                                <img src="assets/image/vaxcyte.jpg" alt="Vaxcyte biotechnology WordPress website" width="1280" height="730" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                            </a>
+                            <div class="p-6 pb-4">
+                                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400 mb-2">
+                                    <span>WordPress · Biotech (US)</span>
+                                    <span>↗</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
+                                    <a href="https://vaxcyte.com/" target="_blank" rel="noopener noreferrer">Vaxcyte</a>
+                                </h3>
+                                <p class="text-zinc-400 text-sm leading-relaxed">
+                                    Responsive WordPress build presenting Vaxcyte's vaccine pipeline, platform overview, and investor-facing pages with custom SCSS styling.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-2 flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">WordPress</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">Divi</span>
+                            <span class="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07]">PHP &amp; SCSS</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / EXPERIENCE & EDUCATION (Editorial Ruled Ledger — breaks card monotony) -->
+        <section id="experience" aria-labelledby="heading-experience" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.07]">
+            <div class="max-w-6xl mx-auto">
+                <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <div class="font-mono text-xs text-zinc-500 mb-2">02 — Experience</div>
+                        <h2 id="heading-experience" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                            Work history &amp; education
+                        </h2>
+                    </div>
+                    <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor-label="Open PDF ↗" class="magnetic-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-white/12 hover:border-white/25 text-zinc-200 text-xs font-medium self-start sm:self-auto">
+                        <span>Full 1-page resume (PDF)</span>
+                        <span class="font-mono text-zinc-400">↗</span>
+                    </a>
+                </div>
+
+                <div class="divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+
+                    <!-- Role 1 -->
+                    <article class="reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4">
+                            <div class="font-mono text-xs text-zinc-400">2023 — Present</div>
+                            <h3 class="font-display font-bold text-lg text-[#f2f2ee] mt-1">WordPress &amp; Web Developer</h3>
+                            <p class="text-zinc-400 text-sm">Independent / Freelance</p>
+                        </div>
+                        <ul class="lg:col-span-8 space-y-2.5 text-sm text-zinc-300 leading-relaxed">
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Build and customize WordPress sites, landing pages, and standalone web applications (including Ulam IQ) using Oxygen Builder, Bricks Builder, and custom PHP/JS.</span></li>
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Develop dynamic content structures using Advanced Custom Fields (ACF), custom post types, Tailwind CSS, SCSS, and WooCommerce.</span></li>
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Own projects end-to-end from Figma design translation and cross-browser debugging through DNS/SSL deployment and client handover.</span></li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 2 -->
+                    <article class="reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4">
+                            <div class="font-mono text-xs text-zinc-400">2022 — 2025</div>
+                            <h3 class="font-display font-bold text-lg text-[#f2f2ee] mt-1">Senior Web Developer</h3>
+                            <p class="text-zinc-400 text-sm">Copeland Creative Pty Ltd (Australia)</p>
+                        </div>
+                        <ul class="lg:col-span-8 space-y-2.5 text-sm text-zinc-300 leading-relaxed">
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Developed and maintained production WordPress and WooCommerce sites for Australian clients within a remote agency engineering team.</span></li>
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Translated Figma and XD designs into accurate, reusable page-builder and custom-coded templates.</span></li>
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Diagnosed front-end bottlenecks in Chrome DevTools and tuned asset delivery, contributing to performance score gains of up to 40%.</span></li>
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Built and QA-tested responsive HTML email campaigns across clients in Litmus and Email on Acid.</span></li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 3 -->
+                    <article class="reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4">
+                            <div class="font-mono text-xs text-zinc-400">2019 — 2022</div>
+                            <h3 class="font-display font-bold text-lg text-[#f2f2ee] mt-1">Junior Web Developer</h3>
+                            <p class="text-zinc-400 text-sm">Bricksoft Web Development</p>
+                        </div>
+                        <ul class="lg:col-span-8 space-y-2.5 text-sm text-zinc-300 leading-relaxed">
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Built responsive layouts and navigation components across WordPress (Elementor, Divi), Shopify, and HubSpot CMS.</span></li>
+                            <li class="flex gap-3"><span class="text-zinc-600 select-none">—</span><span>Handled ongoing site maintenance, front-end bug fixes, pre-launch QA checklists, and Git-based team workflows.</span></li>
+                        </ul>
+                    </article>
+
+                    <!-- Education Row -->
+                    <div class="reveal py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+                        <div class="lg:col-span-4 font-mono text-xs text-zinc-400">2015 — 2019 · Education</div>
+                        <div class="lg:col-span-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                            <span class="font-display font-semibold text-base text-[#f2f2ee]">Bachelor of Science in Information Technology</span>
+                            <span class="text-sm text-zinc-400">Lyceum of Alabang</span>
                         </div>
                     </div>
-                    
-                    <div class="text-center animate-fade-in animate-delay-700">
-                        <div class="font-mono text-gray-400 text-base sm:text-lg">
-                            <span class="text-blue-400">&lt;/</span>
-                            <span class="text-purple-400">portfolio</span>
-                            <span class="text-blue-400">&gt;</span>
-                        </div>
-                        <p class="text-gray-500 mt-3 sm:mt-4 text-sm sm:text-base">
-                            Built with HTML, Tailwind CSS & JavaScript
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / TECHNICAL STACK (Specification Matrix) -->
+        <section id="skills" aria-labelledby="heading-skills" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.07]">
+            <div class="max-w-6xl mx-auto">
+                <div class="reveal mb-10 sm:mb-12">
+                    <div class="font-mono text-xs text-zinc-500 mb-2">03 — Stack &amp; Capabilities</div>
+                    <h2 id="heading-skills" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                        Tools I work with daily
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="surface-card reveal rounded-2xl p-6">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">WordPress &amp; CMS</h3>
+                        <p class="text-sm text-zinc-200 leading-relaxed">
+                            WordPress, Bricks Builder, Oxygen Builder, Elementor Pro, Divi, Gutenberg, Shopify, Squarespace, BigCommerce, HubSpot
+                        </p>
+                    </div>
+
+                    <div class="surface-card reveal rounded-2xl p-6">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">WordPress Engineering</h3>
+                        <p class="text-sm text-zinc-200 leading-relaxed">
+                            Custom Themes, Advanced Custom Fields (ACF), Custom Post Types, block.json, Plugin Customization, WooCommerce, Gravity Forms
+                        </p>
+                    </div>
+
+                    <div class="surface-card reveal rounded-2xl p-6">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Code &amp; Web Apps</h3>
+                        <p class="text-sm text-zinc-200 leading-relaxed">
+                            HTML5, CSS3, SCSS/Sass, Tailwind CSS, JavaScript (ES6+), jQuery, PHP, MySQL, Shopify Liquid, Local-first Web Apps
+                        </p>
+                    </div>
+
+                    <div class="surface-card reveal rounded-2xl p-6">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Design, Speed &amp; QA</h3>
+                        <p class="text-sm text-zinc-200 leading-relaxed">
+                            Figma, Adobe XD, Chrome DevTools, Core Web Vitals &amp; Speed Tuning, Technical SEO Structure, Cross-Browser QA, Litmus, Email on Acid
+                        </p>
+                    </div>
+
+                    <div class="surface-card reveal rounded-2xl p-6 md:col-span-2">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Workflow &amp; Deployment</h3>
+                        <p class="text-sm text-zinc-200 leading-relaxed">
+                            Git, GitHub, Bitbucket, Jira, Asana, Basecamp, Upbase, cPanel, FTP/SFTP, DNS &amp; SSL Configuration, Render, Vercel
                         </p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Add JavaScript file -->
-    <script src="assets/js/portfolio.js"></script>
+        <!-- 04 / CLIENT REFERENCE -->
+        <section id="testimonials" aria-labelledby="heading-reference" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.07]">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="reveal lg:col-span-4">
+                    <div class="font-mono text-xs text-zinc-500 mb-2">04 — Client &amp; Agency Note</div>
+                    <h2 id="heading-reference" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                        Working together
+                    </h2>
+                    <p class="text-zinc-400 text-sm mt-2 leading-relaxed">
+                        Feedback from three years of day-to-day agency delivery on Australian client accounts.
+                    </p>
+                </div>
+
+                <figure class="reveal lg:col-span-8 surface-card rounded-2xl p-7 sm:p-10">
+                    <blockquote class="text-zinc-100 text-lg sm:text-xl leading-[1.65] font-normal">
+                        “Ramuel spent three years on our development team and proved indispensable. His reliability and honesty built trust, while his deep technical skill and critical-thinking mindset consistently turned complex problems into elegant solutions. I'd work with him again in a heartbeat.”
+                    </blockquote>
+                    <figcaption class="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-display font-bold text-sm text-[#f2f2ee]">Matthew C.</div>
+                            <div class="text-xs text-zinc-400">Copeland Creative Pty Ltd</div>
+                        </div>
+                        <span class="font-mono text-xs text-zinc-500">2022 – 2025 · Senior Web Developer Role</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 05 / CONTACT -->
+        <section id="contact" aria-labelledby="heading-contact" class="py-16 sm:py-24 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="reveal mb-10 sm:mb-12">
+                    <div class="font-mono text-xs text-zinc-500 mb-2">05 — Contact</div>
+                    <h2 id="heading-contact" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                        Start a conversation
+                    </h2>
+                    <p class="text-zinc-400 text-sm sm:text-base mt-1.5 max-w-xl">
+                        Hiring for a Senior Web / WordPress role or need help on a client build? Send a note below or reach out directly.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Contact Form (7 cols) -->
+                    <div class="surface-card reveal rounded-2xl p-6 sm:p-8 lg:col-span-7">
+                        <form id="contact-form" class="space-y-4">
+                            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-mono text-zinc-400 mb-1.5">Name</label>
+                                    <input id="name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe" class="w-full rounded-lg bg-white/[0.025] border border-white/10 focus:border-signal px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-mono text-zinc-400 mb-1.5">Email</label>
+                                    <input id="email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com" class="w-full rounded-lg bg-white/[0.025] border border-white/10 focus:border-signal px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-xs font-mono text-zinc-400 mb-1.5">Subject</label>
+                                <input id="subject" name="subject" type="text" required placeholder="WordPress build, role opportunity, or project scope" class="w-full rounded-lg bg-white/[0.025] border border-white/10 focus:border-signal px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-mono text-zinc-400 mb-1.5">Message</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Share a few details about what you're working on..." class="w-full rounded-lg bg-white/[0.025] border border-white/10 focus:border-signal px-3.5 py-3 text-sm text-white placeholder-zinc-600 resize-y transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="magnetic-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-sm">
+                                <span>Send message</span>
+                                <span aria-hidden="true">→</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Direct Contact Ledger (5 cols) -->
+                    <div class="reveal lg:col-span-5 flex flex-col justify-between surface-card rounded-2xl p-6 sm:p-8">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-[#f2f2ee] mb-1">Direct details</h3>
+                            <p class="text-zinc-400 text-sm mb-6">Based in San Pedro, Laguna (GMT+8). Comfortable overlapping Australian, APAC, UK, and US schedules.</p>
+
+                            <div class="divide-y divide-white/[0.07] border-t border-b border-white/[0.07] text-sm">
+                                <div class="py-3.5 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="font-mono text-[11px] text-zinc-500">Email</div>
+                                        <a href="mailto:ramueltolentino@gmail.com" class="text-zinc-200 hover:text-white break-all">ramueltolentino@gmail.com</a>
+                                    </div>
+                                    <button type="button" data-copy="ramueltolentino@gmail.com" class="px-2.5 py-1 rounded border border-white/12 hover:border-white/25 font-mono text-[11px] text-zinc-300 shrink-0">
+                                        Copy
+                                    </button>
+                                </div>
+
+                                <div class="py-3.5 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="font-mono text-[11px] text-zinc-500">LinkedIn</div>
+                                        <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:text-white break-all">linkedin.com/in/ramuel-t-0b8325188</a>
+                                    </div>
+                                    <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn" class="font-mono text-xs text-zinc-400 hover:text-white shrink-0">↗</a>
+                                </div>
+
+                                <div class="py-3.5 flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="font-mono text-[11px] text-zinc-500">Phone</div>
+                                        <a href="tel:+639471747470" class="text-zinc-200 hover:text-white">+63 947 174 7470</a>
+                                    </div>
+                                </div>
+
+                                <div class="py-3.5 flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="font-mono text-[11px] text-zinc-500">Resume</div>
+                                        <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:text-white">View / Download 1-Page PDF</a>
+                                    </div>
+                                    <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume PDF" class="font-mono text-xs text-zinc-400 hover:text-white">↗</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="font-mono text-xs text-zinc-500 mt-6">
+                            Response time: usually within 24 hours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="relative z-10 border-t border-white/[0.07] py-8 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <div>
+                <span class="text-zinc-300 font-medium">Ramuel</span> · Senior Web &amp; WordPress Developer
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://ulamiq.onrender.com/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">Ulam IQ</a>
+                <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">Resume</a>
+                <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition-colors">LinkedIn</a>
+                <a href="mailto:ramueltolentino@gmail.com" class="hover:text-zinc-200 transition-colors">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/portfolio.js" defer></script>
 </body>
 </html>
