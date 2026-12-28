@@ -131,9 +131,10 @@
     <style>
         :root {
             color-scheme: dark;
+            --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+            --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Critical anti-FOUC base styles */
         html, body {
             background-color: #0b0c0e;
             color: #f2f2ee;
@@ -155,11 +156,8 @@
             font-weight: 600;
             transition: top 0.2s ease;
         }
-        .skip-link:focus {
-            top: 16px;
-        }
+        .skip-link:focus { top: 16px; }
 
-        /* Crisp Keyboard Focus Ring */
         a:focus-visible,
         button:focus-visible,
         input:focus-visible,
@@ -168,7 +166,7 @@
             outline-offset: 3px;
         }
 
-        /* Subtle tactile film grain overlay (breaks digital flatness) */
+        /* Tactile Film Grain */
         .film-grain {
             position: fixed;
             inset: 0;
@@ -178,7 +176,9 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        /* Refined Precision Custom Cursor (Desktop Fine Pointer Only) */
+        /* -------------------------------------------------------------------
+           1. VELOCITY-REACTIVE PRECISION CURSOR + CLICK RIPPLE
+        ------------------------------------------------------------------- */
         @media (pointer: fine) {
             html.has-custom-cursor,
             html.has-custom-cursor body,
@@ -192,7 +192,7 @@
         }
 
         #cursor-dot,
-        #cursor-ring,
+        #cursor-ring-wrap,
         #cursor-pill {
             position: fixed;
             top: 0;
@@ -204,7 +204,7 @@
         }
 
         html.has-custom-cursor.cursor-visible #cursor-dot,
-        html.has-custom-cursor.cursor-visible #cursor-ring {
+        html.has-custom-cursor.cursor-visible #cursor-ring-wrap {
             opacity: 1;
         }
 
@@ -215,12 +215,10 @@
             margin-top: -3px;
             border-radius: 9999px;
             background: #f2f2ee;
-            transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, border-radius 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+            transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, border-radius 0.18s ease, background-color 0.18s ease;
         }
 
-        #cursor-dot.is-active {
-            background: #2dd4bf;
-        }
+        #cursor-dot.is-active { background: #2dd4bf; }
 
         #cursor-dot.is-ibeam {
             width: 2px;
@@ -237,37 +235,36 @@
             margin-left: -14px;
             margin-top: -14px;
             border-radius: 9999px;
-            border: 1px solid rgba(242, 242, 238, 0.32);
+            border: 1px solid rgba(242, 242, 238, 0.34);
             transition:
-                width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                height 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                margin 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                width 0.28s var(--ease-out-expo),
+                height 0.28s var(--ease-out-expo),
+                margin 0.28s var(--ease-out-expo),
                 border-color 0.2s ease,
                 background-color 0.2s ease;
         }
 
         #cursor-ring.is-interactive {
-            width: 40px;
-            height: 40px;
-            margin-left: -20px;
-            margin-top: -20px;
-            border-color: rgba(45, 212, 191, 0.65);
+            width: 42px;
+            height: 42px;
+            margin-left: -21px;
+            margin-top: -21px;
+            border-color: rgba(45, 212, 191, 0.72);
             background: rgba(45, 212, 191, 0.06);
         }
 
         #cursor-ring.is-pressed {
-            width: 22px;
-            height: 22px;
-            margin-left: -11px;
-            margin-top: -11px;
-            border-color: rgba(45, 212, 191, 0.9);
+            width: 20px;
+            height: 20px;
+            margin-left: -10px;
+            margin-top: -10px;
+            border-color: rgba(45, 212, 191, 0.95);
         }
 
-        /* Offset Floating Action Tag — never covers what you're looking at */
         #cursor-pill {
             padding: 5px 10px;
             border-radius: 6px;
-            background: rgba(16, 18, 21, 0.92);
+            background: rgba(16, 18, 21, 0.94);
             border: 1px solid rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(8px);
             font-family: 'JetBrains Mono', monospace;
@@ -275,8 +272,8 @@
             font-weight: 500;
             letter-spacing: 0.03em;
             color: #f2f2ee;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-            transition: opacity 0.18s ease;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+            transition: opacity 0.2s ease;
             white-space: nowrap;
         }
 
@@ -284,7 +281,178 @@
             opacity: 1;
         }
 
-        /* Thin Neutral Scroll Progress Line */
+        @keyframes cursorRipple {
+            0% {
+                width: 14px;
+                height: 14px;
+                opacity: 0.65;
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+            100% {
+                width: 58px;
+                height: 58px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .click-ripple {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            border-radius: 9999px;
+            border: 1px solid rgba(45, 212, 191, 0.6);
+            animation: cursorRipple 0.55s var(--ease-out-quart) forwards;
+        }
+
+        /* -------------------------------------------------------------------
+           2. EDITORIAL CLIP-MASK TEXT REVEALS (Words & Lines)
+        ------------------------------------------------------------------- */
+        @keyframes wordRise {
+            from {
+                transform: translate3d(0, 110%, 0);
+                opacity: 0;
+            }
+            to {
+                transform: translate3d(0, 0, 0);
+                opacity: 1;
+            }
+        }
+
+        .word-mask {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: 0.08em;
+            margin-bottom: -0.08em;
+        }
+
+        .word-inner {
+            display: inline-block;
+            transform: translate3d(0, 110%, 0);
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .is-revealed .word-inner {
+            animation: wordRise 0.75s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+            animation-delay: var(--word-delay, 0ms);
+        }
+
+        /* -------------------------------------------------------------------
+           3. SELF-DRAWING ARCHITECTURAL HAIRLINE RULES
+        ------------------------------------------------------------------- */
+        .draw-rule {
+            position: relative;
+        }
+
+        .draw-rule::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.085);
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform 1.05s var(--ease-out-expo);
+        }
+
+        .draw-rule.is-drawn::after {
+            transform: scaleX(1);
+        }
+
+        /* -------------------------------------------------------------------
+           4. PROXIMITY-ILLUMINATED 1PX BORDER & SURFACE CARDS
+        ------------------------------------------------------------------- */
+        .surface-card {
+            position: relative;
+            background: #101215;
+            border: 1px solid rgba(255, 255, 255, 0.075);
+            will-change: transform;
+            transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.35s var(--ease-out-quart);
+        }
+
+        /* Interior soft radial ambient sheen */
+        .surface-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: var(--glow-opacity, 0);
+            transition: opacity 0.3s ease;
+            background: radial-gradient(
+                440px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+                rgba(255, 255, 255, 0.048),
+                transparent 65%
+            );
+            z-index: 1;
+        }
+
+        /* Crisp 1px Specular Border Highlight tracking cursor even from adjacent proximity */
+        .surface-card::after {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            pointer-events: none;
+            opacity: var(--border-opacity, 0);
+            transition: opacity 0.25s ease;
+            background: radial-gradient(
+                280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
+                rgba(45, 212, 191, 0.55),
+                rgba(242, 242, 238, 0.22) 42%,
+                transparent 75%
+            );
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: 3;
+        }
+
+        .surface-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .surface-card:hover {
+            box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.78);
+        }
+
+        /* -------------------------------------------------------------------
+           5. TACTILE ROLL-UP BUTTON LABELS ("Editorial Slot Swap")
+        ------------------------------------------------------------------- */
+        .btn-roll {
+            position: relative;
+            display: inline-flex;
+            overflow: hidden;
+            line-height: 1.25;
+            height: 1.25em;
+        }
+
+        .btn-roll-track {
+            display: block;
+            transition: transform 0.42s var(--ease-out-expo);
+        }
+
+        .btn-roll-track::after {
+            content: attr(data-text);
+            display: block;
+        }
+
+        a:hover .btn-roll-track,
+        button:hover .btn-roll-track,
+        a:focus-visible .btn-roll-track,
+        button:focus-visible .btn-roll-track {
+            transform: translate3d(0, -50%, 0);
+        }
+
+        /* -------------------------------------------------------------------
+           6. SLIDING NAVBAR HOVER PILL & SCROLL PROGRESS
+        ------------------------------------------------------------------- */
         #scroll-progress {
             position: fixed;
             top: 0;
@@ -298,57 +466,116 @@
             pointer-events: none;
         }
 
-        /* Hairline Architectural Surface Card */
-        .surface-card {
-            position: relative;
-            background: #101215;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: border-color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+        #nav-slider {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 30px;
+            transform: translate3d(0, -50%, 0);
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.065);
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                transform 0.28s var(--ease-out-expo),
+                width 0.28s var(--ease-out-expo),
+                opacity 0.2s ease;
         }
 
-        .surface-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            background: radial-gradient(
-                460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(255, 255, 255, 0.045),
-                transparent 65%
-            );
+        .nav-link {
+            position: relative;
             z-index: 1;
         }
 
-        .surface-card:hover::before {
-            opacity: 1;
+        .nav-link.is-active {
+            color: #f2f2ee;
         }
 
-        .surface-card > * {
+        .nav-link.is-active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -4px;
+            width: 4px;
+            height: 4px;
+            border-radius: 9999px;
+            background: #2dd4bf;
+            transform: translateX(-50%);
+        }
+
+        /* -------------------------------------------------------------------
+           7. GPU-COMPOSITED INFINITE CAPABILITY TICKER
+        ------------------------------------------------------------------- */
+        @keyframes tickerScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        .ticker-wrap {
+            overflow: hidden;
+            user-select: none;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: tickerScroll 34s linear infinite;
+        }
+
+        .ticker-wrap:hover .ticker-track {
+            animation-play-state: paused;
+        }
+
+        /* -------------------------------------------------------------------
+           8. FOCUS-DIMMING INTERACTIVE LEDGER ROWS (Experience & Contact)
+        ------------------------------------------------------------------- */
+        .focus-ledger:hover .ledger-row {
+            opacity: 0.45;
+        }
+
+        .focus-ledger .ledger-row {
             position: relative;
-            z-index: 2;
+            transition: opacity 0.3s ease, transform 0.35s var(--ease-out-quart);
         }
 
-        .surface-card:hover {
-            border-color: rgba(255, 255, 255, 0.18);
+        .focus-ledger .ledger-row::before {
+            content: "";
+            position: absolute;
+            left: -16px;
+            top: 28px;
+            bottom: 28px;
+            width: 2px;
+            background: #2dd4bf;
+            transform: scaleY(0);
+            transform-origin: top center;
+            transition: transform 0.35s var(--ease-out-expo);
         }
 
-        /* Calm Breathing Status Dot (Single restrained pulse on page) */
+        .focus-ledger .ledger-row:hover {
+            opacity: 1 !important;
+            transform: translate3d(6px, 0, 0);
+        }
+
+        .focus-ledger .ledger-row:hover::before {
+            transform: scaleY(1);
+        }
+
+        /* -------------------------------------------------------------------
+           9. GENERAL ENTRANCE, PARALLAX & REVEAL TRANSITIONS
+        ------------------------------------------------------------------- */
         @keyframes calmPulse {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.45; transform: scale(0.88); }
         }
-        .status-dot {
-            animation: calmPulse 3.2s ease-in-out infinite;
-        }
+        .status-dot { animation: calmPulse 3.2s ease-in-out infinite; }
 
-        /* Entrance & Scroll Reveal Choreography */
         @keyframes fadeUp {
             from {
                 opacity: 0;
-                transform: translate3d(0, 14px, 0);
+                transform: translate3d(0, 18px, 0);
             }
             to {
                 opacity: 1;
@@ -358,19 +585,19 @@
 
         .intro-step {
             opacity: 0;
-            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: fadeUp 0.72s var(--ease-out-expo) forwards;
         }
         .step-1 { animation-delay: 40ms; }
-        .step-2 { animation-delay: 110ms; }
-        .step-3 { animation-delay: 180ms; }
-        .step-4 { animation-delay: 250ms; }
+        .step-2 { animation-delay: 140ms; }
+        .step-3 { animation-delay: 260ms; }
+        .step-4 { animation-delay: 360ms; }
 
         .reveal {
             opacity: 0;
-            transform: translate3d(0, 16px, 0);
+            transform: translate3d(0, 22px, 0);
             transition:
-                opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+                opacity 0.7s var(--ease-out-expo),
+                transform 0.7s var(--ease-out-expo);
             transition-delay: var(--reveal-delay, 0ms);
         }
 
@@ -379,16 +606,23 @@
             transform: translate3d(0, 0, 0);
         }
 
+        /* Image frame parallax + subtle reveal curtain */
+        .parallax-img {
+            transform: scale(1.06) translate3d(0, var(--parallax-y, 0px), 0);
+            transition: transform 0.55s var(--ease-out-quart);
+            will-change: transform;
+        }
+
+        .group:hover .parallax-img {
+            transform: scale(1.09) translate3d(0, var(--parallax-y, 0px), 0);
+        }
+
         .card-enter {
-            animation: fadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: fadeUp 0.48s var(--ease-out-expo) both;
         }
 
         .magnetic-btn {
-            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .nav-link.is-active {
-            color: #f2f2ee;
+            transition: transform 0.22s var(--ease-out-expo), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -397,8 +631,14 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
-            .intro-step, .reveal, .card-enter {
+            .intro-step, .reveal, .card-enter, .word-inner {
                 opacity: 1 !important;
+                transform: none !important;
+            }
+            .draw-rule::after {
+                transform: scaleX(1) !important;
+            }
+            .parallax-img {
                 transform: none !important;
             }
         }
@@ -419,12 +659,14 @@
     <!-- Tactile Film Grain -->
     <div class="film-grain" aria-hidden="true"></div>
 
-    <!-- Custom Precision Cursor + Offset Action Pill -->
+    <!-- Velocity-Reactive Precision Cursor + Offset Action Pill -->
     <div id="cursor-dot" aria-hidden="true"></div>
-    <div id="cursor-ring" aria-hidden="true"></div>
+    <div id="cursor-ring-wrap" aria-hidden="true">
+        <div id="cursor-ring"></div>
+    </div>
     <div id="cursor-pill" aria-hidden="true"></div>
 
-    <!-- Subtle Top Ambient Light (Single neutral-warm wash, no neon blobs) -->
+    <!-- Subtle Top Ambient Light -->
     <div class="pointer-events-none fixed inset-x-0 top-0 h-[420px] z-0 bg-[radial-gradient(65%_75%_at_50%_0%,rgba(255,255,255,0.045),transparent_100%)]" aria-hidden="true"></div>
 
     <!-- Sticky Editorial Header -->
@@ -435,17 +677,18 @@
                 <span class="w-2 h-2 rounded-full bg-signal status-dot" aria-hidden="true"></span>
                 <span class="font-display font-bold text-base tracking-tight text-[#f2f2ee]">Ramuel</span>
                 <span class="hidden sm:inline text-zinc-600">/</span>
-                <span class="hidden sm:inline font-mono text-xs text-zinc-400">Web &amp; WordPress Developer</span>
+                <span class="hidden sm:inline font-mono text-xs text-zinc-400 group-hover:text-zinc-200 transition-colors">Web &amp; WordPress Developer</span>
             </a>
 
-            <!-- Center Navigation -->
-            <div class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-zinc-400">
-                <a href="#spotlight" data-nav-section="spotlight" class="nav-link hover:text-white transition-colors">Ulam IQ</a>
-                <a href="#projects" data-nav-section="projects" class="nav-link hover:text-white transition-colors">Client Work</a>
-                <a href="#experience" data-nav-section="experience" class="nav-link hover:text-white transition-colors">Experience</a>
-                <a href="#skills" data-nav-section="skills" class="nav-link hover:text-white transition-colors">Stack</a>
-                <a href="#testimonials" data-nav-section="testimonials" class="nav-link hover:text-white transition-colors">Reference</a>
-                <a href="#contact" data-nav-section="contact" class="nav-link hover:text-white transition-colors">Contact</a>
+            <!-- Center Navigation with Sliding Hover Pill -->
+            <div id="desktop-nav-group" class="hidden lg:flex items-center gap-1 relative py-1">
+                <div id="nav-slider" aria-hidden="true"></div>
+                <a href="#spotlight" data-nav-section="spotlight" class="nav-link px-3 py-1.5 text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">Ulam IQ</a>
+                <a href="#projects" data-nav-section="projects" class="nav-link px-3 py-1.5 text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">Client Work</a>
+                <a href="#experience" data-nav-section="experience" class="nav-link px-3 py-1.5 text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">Experience</a>
+                <a href="#skills" data-nav-section="skills" class="nav-link px-3 py-1.5 text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">Stack</a>
+                <a href="#testimonials" data-nav-section="testimonials" class="nav-link px-3 py-1.5 text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">Reference</a>
+                <a href="#contact" data-nav-section="contact" class="nav-link px-3 py-1.5 text-[13px] font-medium text-zinc-400 hover:text-white transition-colors">Contact</a>
             </div>
 
             <!-- Right Actions -->
@@ -456,11 +699,11 @@
                     </svg>
                 </a>
                 <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor-label="Open PDF ↗" class="magnetic-btn px-3.5 py-2 rounded-lg border border-white/12 hover:border-white/25 text-zinc-200 text-xs font-medium flex items-center gap-1.5">
-                    <span>Resume</span>
+                    <span class="btn-roll"><span class="btn-roll-track" data-text="Resume">Resume</span></span>
                     <span class="font-mono text-[11px] text-zinc-400">↗</span>
                 </a>
                 <a href="#contact" class="magnetic-btn px-3.5 py-2 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-xs">
-                    Get in touch
+                    <span class="btn-roll"><span class="btn-roll-track" data-text="Get in touch">Get in touch</span></span>
                 </a>
             </div>
 
@@ -496,7 +739,7 @@
 
     <main id="main-content" class="relative z-10">
         <!-- HERO SECTION -->
-        <section id="top" class="pt-14 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 border-b border-white/[0.07]">
+        <section id="top" class="draw-rule pt-14 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6">
             <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
                 <!-- Left Editorial Column (8 cols) -->
@@ -508,7 +751,7 @@
                         <span class="text-zinc-500 sm:text-zinc-400">San Pedro, Laguna, PH (GMT+8)</span>
                     </div>
 
-                    <h1 class="intro-step step-2 font-display font-bold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-[-0.03em] text-[#f2f2ee] mb-6">
+                    <h1 data-split-words class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-[-0.03em] text-[#f2f2ee] mb-6">
                         Senior Web &amp; WordPress Developer.
                         <span class="block text-zinc-400 font-semibold mt-1.5">Custom themes, stores, and practical web apps.</span>
                     </h1>
@@ -518,13 +761,13 @@
                     </p>
 
                     <div class="intro-step step-4 flex flex-wrap items-center gap-3">
-                        <a href="#projects" class="magnetic-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-sm">
-                            <span>View selected work</span>
-                            <span aria-hidden="true">↓</span>
+                        <a href="#projects" class="magnetic-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-sm group">
+                            <span class="btn-roll"><span class="btn-roll-track" data-text="View selected work">View selected work</span></span>
+                            <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
                         </a>
 
                         <a href="assets/Ramuel_Tolentino_Resume.pdf" download="Ramuel_Tolentino_Developer_Resume.pdf" data-cursor-label="Download PDF" class="magnetic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 hover:border-white/30 bg-white/[0.02] hover:bg-white/[0.05] text-zinc-200 font-medium text-sm">
-                            <span>Download resume</span>
+                            <span class="btn-roll"><span class="btn-roll-track" data-text="Download resume">Download resume</span></span>
                             <span class="font-mono text-xs text-zinc-400">.pdf</span>
                         </a>
 
@@ -532,13 +775,13 @@
                             <svg class="w-4 h-4 text-zinc-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
                             </svg>
-                            <span>LinkedIn</span>
+                            <span class="btn-roll"><span class="btn-roll-track" data-text="LinkedIn">LinkedIn</span></span>
                         </a>
                     </div>
                 </div>
 
                 <!-- Right Practice Ledger Card (4 cols) -->
-                <aside aria-label="At a glance" class="intro-step step-3 lg:col-span-4 min-w-0 surface-card rounded-2xl p-6">
+                <aside aria-label="At a glance" class="intro-step step-3 lg:col-span-4 min-w-0 surface-card tilt-card rounded-2xl p-6">
                     <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 pb-4 border-b border-white/[0.07]">
                         At a glance
                     </div>
@@ -559,7 +802,10 @@
                         <div class="py-3.5 flex items-baseline justify-between gap-4">
                             <dt class="text-zinc-400">Shipped web product</dt>
                             <dd class="text-right">
-                                <a href="#spotlight" class="font-medium text-[#f2f2ee] hover:text-signal transition-colors">Ulam IQ →</a>
+                                <a href="#spotlight" class="font-medium text-[#f2f2ee] hover:text-signal transition-colors inline-flex items-center gap-1 group">
+                                    <span>Ulam IQ</span>
+                                    <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                                </a>
                             </dd>
                         </div>
                     </dl>
@@ -568,15 +814,45 @@
             </div>
         </section>
 
+        <!-- VELOCITY-RESPONSIVE CAPABILITY TICKER STRIP -->
+        <div aria-hidden="true" class="draw-rule py-3.5 bg-graphite-900/40">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div id="stack-ticker" class="ticker-wrap font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+                    <div class="ticker-track">
+                        <div class="ticker-segment flex items-center gap-7 pr-7">
+                            <span>Custom WordPress Themes</span><span class="text-zinc-700">·</span>
+                            <span>Advanced Custom Fields (ACF)</span><span class="text-zinc-700">·</span>
+                            <span>Bricks &amp; Oxygen Builder</span><span class="text-zinc-700">·</span>
+                            <span>WooCommerce</span><span class="text-zinc-700">·</span>
+                            <span>Shopify &amp; Liquid</span><span class="text-zinc-700">·</span>
+                            <span>Elementor Pro &amp; Divi</span><span class="text-zinc-700">·</span>
+                            <span>JavaScript Web Apps</span><span class="text-zinc-700">·</span>
+                            <span>Core Web Vitals &amp; Speed Tuning</span><span class="text-zinc-700">·</span>
+                        </div>
+                        <div class="ticker-segment flex items-center gap-7 pr-7">
+                            <span>Custom WordPress Themes</span><span class="text-zinc-700">·</span>
+                            <span>Advanced Custom Fields (ACF)</span><span class="text-zinc-700">·</span>
+                            <span>Bricks &amp; Oxygen Builder</span><span class="text-zinc-700">·</span>
+                            <span>WooCommerce</span><span class="text-zinc-700">·</span>
+                            <span>Shopify &amp; Liquid</span><span class="text-zinc-700">·</span>
+                            <span>Elementor Pro &amp; Divi</span><span class="text-zinc-700">·</span>
+                            <span>JavaScript Web Apps</span><span class="text-zinc-700">·</span>
+                            <span>Core Web Vitals &amp; Speed Tuning</span><span class="text-zinc-700">·</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- 01 / SELECTED WORK -->
-        <section id="projects" aria-labelledby="heading-projects" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.07]">
+        <section id="projects" aria-labelledby="heading-projects" class="draw-rule py-16 sm:py-24 px-4 sm:px-6">
             <div class="max-w-6xl mx-auto">
 
                 <!-- Header & Filter Controls -->
                 <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
                     <div>
                         <div class="font-mono text-xs text-zinc-500 mb-2">01 — Selected Work</div>
-                        <h2 id="heading-projects" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                        <h2 id="heading-projects" data-split-words class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
                             Products &amp; client builds
                         </h2>
                         <p class="text-zinc-400 text-sm sm:text-base mt-1.5 max-w-xl">
@@ -586,16 +862,16 @@
 
                     <!-- Accessible Filter Tabs -->
                     <div role="tablist" aria-label="Filter projects by platform" id="project-filters" class="flex flex-wrap gap-1.5">
-                        <button type="button" role="tab" aria-selected="true" aria-controls="projects-grid" data-filter="all" class="filter-tab px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 bg-[#f2f2ee] text-graphite-950 border-[#f2f2ee]">
+                        <button type="button" role="tab" aria-selected="true" aria-controls="projects-grid" data-filter="all" class="filter-tab magnetic-btn px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 bg-[#f2f2ee] text-graphite-950 border-[#f2f2ee]">
                             <span>All</span><span class="font-mono text-[11px] text-zinc-700">8</span>
                         </button>
-                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="webapp" class="filter-tab px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="webapp" class="filter-tab magnetic-btn px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
                             <span>Web Apps</span><span class="font-mono text-[11px] text-zinc-500">1</span>
                         </button>
-                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="wordpress" class="filter-tab px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="wordpress" class="filter-tab magnetic-btn px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
                             <span>WordPress</span><span class="font-mono text-[11px] text-zinc-500">5</span>
                         </button>
-                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="ecommerce" class="filter-tab px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-filter="ecommerce" class="filter-tab magnetic-btn px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] text-xs font-medium text-zinc-300 flex items-center gap-1.5">
                             <span>Shopify &amp; Woo</span><span class="font-mono text-[11px] text-zinc-500">3</span>
                         </button>
                     </div>
@@ -644,12 +920,12 @@
                             </ul>
 
                             <div class="flex flex-wrap items-center gap-3 pt-1">
-                                <a href="https://ulamiq.onrender.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Launch app ↗" class="magnetic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-xs sm:text-sm">
-                                    <span>Open Ulam IQ</span>
-                                    <span aria-hidden="true">↗</span>
+                                <a href="https://ulamiq.onrender.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Launch app ↗" class="magnetic-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-xs sm:text-sm group">
+                                    <span class="btn-roll"><span class="btn-roll-track" data-text="Open Ulam IQ">Open Ulam IQ</span></span>
+                                    <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                                 </a>
                                 <a href="https://ulamiq.onrender.com/recipes" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-white/12 hover:border-white/25 text-zinc-300 hover:text-white text-xs sm:text-sm">
-                                    <span>Browse 195-recipe index</span>
+                                    <span class="btn-roll"><span class="btn-roll-track" data-text="Browse 195-recipe index">Browse 195-recipe index</span></span>
                                     <span class="font-mono text-xs text-zinc-500">↗</span>
                                 </a>
                             </div>
@@ -657,12 +933,12 @@
 
                         <!-- Right Browser Frame (7 cols) -->
                         <div class="lg:col-span-7 min-w-0">
-                            <a href="https://ulamiq.onrender.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Launch app ↗" class="block group rounded-xl overflow-hidden border border-white/12 bg-graphite-950 shadow-2xl">
+                            <a href="https://ulamiq.onrender.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Launch app ↗" class="tilt-card block group rounded-xl overflow-hidden border border-white/12 bg-graphite-950 shadow-2xl">
                                 <div class="flex items-center justify-between px-3.5 py-2 bg-graphite-850 border-b border-white/[0.08]">
                                     <div class="flex items-center gap-1.5" aria-hidden="true">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 group-hover:bg-zinc-500 transition-colors"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 group-hover:bg-zinc-500 transition-colors"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-zinc-700 group-hover:bg-signal transition-colors"></span>
                                     </div>
                                     <span class="font-mono text-[11px] text-zinc-400">ulamiq.onrender.com</span>
                                     <span class="font-mono text-[11px] text-zinc-500 group-hover:text-zinc-200 transition-colors">Live ↗</span>
@@ -675,7 +951,7 @@
                                         height="640"
                                         fetchpriority="high"
                                         decoding="async"
-                                        class="w-full h-auto object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                                        class="parallax-img w-full h-auto object-cover object-top"
                                     >
                                 </div>
                             </a>
@@ -684,19 +960,19 @@
                     </div>
                 </article>
 
-                <!-- PRE-RENDERED CLIENT PROJECTS GRID (SEO-indexable on first byte; filtered in-place by JS) -->
+                <!-- PRE-RENDERED CLIENT PROJECTS GRID -->
                 <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
 
                     <!-- 1. Hutchinson Civil -->
-                    <article data-category="wordpress" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-7">
+                    <article data-category="wordpress" class="project-card surface-card tilt-card reveal rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-7">
                         <div>
                             <a href="https://hutchinsoncivil.com.au/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
-                                <img src="assets/image/hutchinson-civil.jpg" alt="Hutchinson Civil WordPress website homepage showing civil construction projects across NSW and Victoria" width="1280" height="731" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                                <img src="assets/image/hutchinson-civil.jpg" alt="Hutchinson Civil WordPress website homepage showing civil construction projects across NSW and Victoria" width="1280" height="731" loading="lazy" decoding="async" class="parallax-img w-full h-full object-cover object-top">
                             </a>
                             <div class="p-6 pb-4">
                                 <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
                                     <span>WordPress · Civil Engineering (AU)</span>
-                                    <span>hutchinsoncivil.com.au ↗</span>
+                                    <span class="group-hover:text-zinc-200 transition-colors">hutchinsoncivil.com.au ↗</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg sm:text-xl text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
                                     <a href="https://hutchinsoncivil.com.au/" target="_blank" rel="noopener noreferrer">Hutchinson Civil</a>
@@ -716,15 +992,15 @@
                     </article>
 
                     <!-- 2. The Meat Store -->
-                    <article data-category="ecommerce" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-5">
+                    <article data-category="ecommerce" class="project-card surface-card tilt-card reveal rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-5" style="--reveal-delay: 80ms;">
                         <div>
                             <a href="https://themeatstore.com.au/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit store ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
-                                <img src="assets/image/the-meat-store.jpg" alt="The Meat Store Sydney Shopify storefront featuring category navigation, store pickup selector, and grass-fed meat collections" width="1024" height="682" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                                <img src="assets/image/the-meat-store.jpg" alt="The Meat Store Sydney Shopify storefront featuring category navigation, store pickup selector, and grass-fed meat collections" width="1024" height="682" loading="lazy" decoding="async" class="parallax-img w-full h-full object-cover object-top">
                             </a>
                             <div class="p-6 pb-4">
                                 <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
                                     <span>Shopify · Retail &amp; Same-Day Delivery (AU)</span>
-                                    <span>themeatstore.com.au ↗</span>
+                                    <span class="group-hover:text-zinc-200 transition-colors">themeatstore.com.au ↗</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg sm:text-xl text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
                                     <a href="https://themeatstore.com.au/" target="_blank" rel="noopener noreferrer">The Meat Store</a>
@@ -743,15 +1019,15 @@
                     </article>
 
                     <!-- 3. The Children's Clinic -->
-                    <article data-category="wordpress" data-extra-categories="ecommerce" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-5">
+                    <article data-category="wordpress" data-extra-categories="ecommerce" class="project-card surface-card tilt-card reveal rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-5">
                         <div>
                             <a href="https://thechildrensclinic.com.au/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
-                                <img src="assets/image/the-childrens-clinic.jpg" alt="The Children's Clinic paediatric healthcare website built on WordPress and WooCommerce" width="1280" height="731" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                                <img src="assets/image/the-childrens-clinic.jpg" alt="The Children's Clinic paediatric healthcare website built on WordPress and WooCommerce" width="1280" height="731" loading="lazy" decoding="async" class="parallax-img w-full h-full object-cover object-top">
                             </a>
                             <div class="p-6 pb-4">
                                 <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
                                     <span>WordPress &amp; WooCommerce · Healthcare (AU)</span>
-                                    <span>thechildrensclinic.com.au ↗</span>
+                                    <span class="group-hover:text-zinc-200 transition-colors">thechildrensclinic.com.au ↗</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg sm:text-xl text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
                                     <a href="https://thechildrensclinic.com.au/" target="_blank" rel="noopener noreferrer">The Children's Clinic</a>
@@ -770,15 +1046,15 @@
                     </article>
 
                     <!-- 4. Worldstone -->
-                    <article data-category="wordpress" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-7">
+                    <article data-category="wordpress" class="project-card surface-card tilt-card reveal rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-7" style="--reveal-delay: 80ms;">
                         <div>
                             <a href="https://worldstone.com.au/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
-                                <img src="assets/image/worldstone.jpg" alt="Worldstone custom WordPress theme displaying architectural natural stone slab collections" width="1280" height="731" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                                <img src="assets/image/worldstone.jpg" alt="Worldstone custom WordPress theme displaying architectural natural stone slab collections" width="1280" height="731" loading="lazy" decoding="async" class="parallax-img w-full h-full object-cover object-top">
                             </a>
                             <div class="p-6 pb-4">
                                 <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
                                     <span>Custom WordPress Theme · Architectural Surfaces (AU)</span>
-                                    <span>worldstone.com.au ↗</span>
+                                    <span class="group-hover:text-zinc-200 transition-colors">worldstone.com.au ↗</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg sm:text-xl text-[#f2f2ee] group-hover:text-signal transition-colors mb-2">
                                     <a href="https://worldstone.com.au/" target="_blank" rel="noopener noreferrer">Worldstone</a>
@@ -797,13 +1073,13 @@
                     </article>
 
                     <!-- 5. Eat Like a Bandit -->
-                    <article data-category="ecommerce" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4">
+                    <article data-category="ecommerce" class="project-card surface-card tilt-card reveal rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4">
                         <div>
                             <a href="https://eatlikeabandit.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit store ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
-                                <img src="assets/image/bandit-cheese.jpg" alt="Eat Like a Bandit Shopify storefront for artisanal plant-based cheeses" width="1280" height="729" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                                <img src="assets/image/bandit-cheese.jpg" alt="Eat Like a Bandit Shopify storefront for artisanal plant-based cheeses" width="1280" height="729" loading="lazy" decoding="async" class="parallax-img w-full h-full object-cover object-top">
                             </a>
                             <div class="p-6 pb-4">
-                                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400 mb-2">
+                                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
                                     <span>Shopify · Food Brand</span>
                                     <span>↗</span>
                                 </div>
@@ -823,13 +1099,13 @@
                     </article>
 
                     <!-- 6. Aurix Systems -->
-                    <article data-category="wordpress" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4">
+                    <article data-category="wordpress" class="project-card surface-card tilt-card reveal rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4" style="--reveal-delay: 70ms;">
                         <div>
                             <a href="https://aurixsystems.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
-                                <img src="assets/image/aurix-systems.jpg" alt="Aurix Systems corporate WordPress website" width="1280" height="731" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                                <img src="assets/image/aurix-systems.jpg" alt="Aurix Systems corporate WordPress website" width="1280" height="731" loading="lazy" decoding="async" class="parallax-img w-full h-full object-cover object-top">
                             </a>
                             <div class="p-6 pb-4">
-                                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400 mb-2">
+                                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
                                     <span>WordPress · B2B Tech</span>
                                     <span>↗</span>
                                 </div>
@@ -849,13 +1125,13 @@
                     </article>
 
                     <!-- 7. Vaxcyte -->
-                    <article data-category="wordpress" class="project-card surface-card rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4">
+                    <article data-category="wordpress" class="project-card surface-card tilt-card reveal rounded-2xl overflow-hidden flex flex-col justify-between group lg:col-span-4" style="--reveal-delay: 140ms;">
                         <div>
                             <a href="https://vaxcyte.com/" target="_blank" rel="noopener noreferrer" data-cursor-label="Visit site ↗" class="block relative overflow-hidden bg-graphite-850 border-b border-white/[0.07] aspect-[16/10]">
-                                <img src="assets/image/vaxcyte.jpg" alt="Vaxcyte biotechnology WordPress website" width="1280" height="730" loading="lazy" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]">
+                                <img src="assets/image/vaxcyte.jpg" alt="Vaxcyte biotechnology WordPress website" width="1280" height="730" loading="lazy" decoding="async" class="parallax-img w-full h-full object-cover object-top">
                             </a>
                             <div class="p-6 pb-4">
-                                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-zinc-400 mb-2">
+                                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 mb-2">
                                     <span>WordPress · Biotech (US)</span>
                                     <span>↗</span>
                                 </div>
@@ -878,26 +1154,26 @@
             </div>
         </section>
 
-        <!-- 02 / EXPERIENCE & EDUCATION (Editorial Ruled Ledger — breaks card monotony) -->
-        <section id="experience" aria-labelledby="heading-experience" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.07]">
+        <!-- 02 / EXPERIENCE & EDUCATION (Focus-Dimming Editorial Ruled Ledger) -->
+        <section id="experience" aria-labelledby="heading-experience" class="draw-rule py-16 sm:py-24 px-4 sm:px-6">
             <div class="max-w-6xl mx-auto">
                 <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
                     <div>
                         <div class="font-mono text-xs text-zinc-500 mb-2">02 — Experience</div>
-                        <h2 id="heading-experience" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                        <h2 id="heading-experience" data-split-words class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
                             Work history &amp; education
                         </h2>
                     </div>
                     <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor-label="Open PDF ↗" class="magnetic-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-white/12 hover:border-white/25 text-zinc-200 text-xs font-medium self-start sm:self-auto">
-                        <span>Full 1-page resume (PDF)</span>
+                        <span class="btn-roll"><span class="btn-roll-track" data-text="Full 1-page resume (PDF)">Full 1-page resume (PDF)</span></span>
                         <span class="font-mono text-zinc-400">↗</span>
                     </a>
                 </div>
 
-                <div class="divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+                <div class="focus-ledger border-t border-white/[0.08]">
 
                     <!-- Role 1 -->
-                    <article class="reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <article class="ledger-row draw-rule reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-4">
                             <div class="font-mono text-xs text-zinc-400">2023 — Present</div>
                             <h3 class="font-display font-bold text-lg text-[#f2f2ee] mt-1">WordPress &amp; Web Developer</h3>
@@ -911,7 +1187,7 @@
                     </article>
 
                     <!-- Role 2 -->
-                    <article class="reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <article class="ledger-row draw-rule reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-4">
                             <div class="font-mono text-xs text-zinc-400">2022 — 2025</div>
                             <h3 class="font-display font-bold text-lg text-[#f2f2ee] mt-1">Senior Web Developer</h3>
@@ -926,7 +1202,7 @@
                     </article>
 
                     <!-- Role 3 -->
-                    <article class="reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <article class="ledger-row draw-rule reveal py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-4">
                             <div class="font-mono text-xs text-zinc-400">2019 — 2022</div>
                             <h3 class="font-display font-bold text-lg text-[#f2f2ee] mt-1">Junior Web Developer</h3>
@@ -939,7 +1215,7 @@
                     </article>
 
                     <!-- Education Row -->
-                    <div class="reveal py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
+                    <div class="ledger-row draw-rule reveal py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 items-baseline">
                         <div class="lg:col-span-4 font-mono text-xs text-zinc-400">2015 — 2019 · Education</div>
                         <div class="lg:col-span-8 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
                             <span class="font-display font-semibold text-base text-[#f2f2ee]">Bachelor of Science in Information Technology</span>
@@ -951,46 +1227,46 @@
             </div>
         </section>
 
-        <!-- 03 / TECHNICAL STACK (Specification Matrix) -->
-        <section id="skills" aria-labelledby="heading-skills" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.07]">
+        <!-- 03 / TECHNICAL STACK -->
+        <section id="skills" aria-labelledby="heading-skills" class="draw-rule py-16 sm:py-24 px-4 sm:px-6">
             <div class="max-w-6xl mx-auto">
                 <div class="reveal mb-10 sm:mb-12">
                     <div class="font-mono text-xs text-zinc-500 mb-2">03 — Stack &amp; Capabilities</div>
-                    <h2 id="heading-skills" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                    <h2 id="heading-skills" data-split-words class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
                         Tools I work with daily
                     </h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div class="surface-card reveal rounded-2xl p-6">
+                    <div class="surface-card reveal rounded-2xl p-6" style="--reveal-delay: 0ms;">
                         <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">WordPress &amp; CMS</h3>
                         <p class="text-sm text-zinc-200 leading-relaxed">
                             WordPress, Bricks Builder, Oxygen Builder, Elementor Pro, Divi, Gutenberg, Shopify, Squarespace, BigCommerce, HubSpot
                         </p>
                     </div>
 
-                    <div class="surface-card reveal rounded-2xl p-6">
+                    <div class="surface-card reveal rounded-2xl p-6" style="--reveal-delay: 65ms;">
                         <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">WordPress Engineering</h3>
                         <p class="text-sm text-zinc-200 leading-relaxed">
                             Custom Themes, Advanced Custom Fields (ACF), Custom Post Types, block.json, Plugin Customization, WooCommerce, Gravity Forms
                         </p>
                     </div>
 
-                    <div class="surface-card reveal rounded-2xl p-6">
+                    <div class="surface-card reveal rounded-2xl p-6" style="--reveal-delay: 130ms;">
                         <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Code &amp; Web Apps</h3>
                         <p class="text-sm text-zinc-200 leading-relaxed">
                             HTML5, CSS3, SCSS/Sass, Tailwind CSS, JavaScript (ES6+), jQuery, PHP, MySQL, Shopify Liquid, Local-first Web Apps
                         </p>
                     </div>
 
-                    <div class="surface-card reveal rounded-2xl p-6">
+                    <div class="surface-card reveal rounded-2xl p-6" style="--reveal-delay: 65ms;">
                         <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Design, Speed &amp; QA</h3>
                         <p class="text-sm text-zinc-200 leading-relaxed">
                             Figma, Adobe XD, Chrome DevTools, Core Web Vitals &amp; Speed Tuning, Technical SEO Structure, Cross-Browser QA, Litmus, Email on Acid
                         </p>
                     </div>
 
-                    <div class="surface-card reveal rounded-2xl p-6 md:col-span-2">
+                    <div class="surface-card reveal rounded-2xl p-6 md:col-span-2" style="--reveal-delay: 130ms;">
                         <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Workflow &amp; Deployment</h3>
                         <p class="text-sm text-zinc-200 leading-relaxed">
                             Git, GitHub, Bitbucket, Jira, Asana, Basecamp, Upbase, cPanel, FTP/SFTP, DNS &amp; SSL Configuration, Render, Vercel
@@ -1001,11 +1277,11 @@
         </section>
 
         <!-- 04 / CLIENT REFERENCE -->
-        <section id="testimonials" aria-labelledby="heading-reference" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/[0.07]">
+        <section id="testimonials" aria-labelledby="heading-reference" class="draw-rule py-16 sm:py-24 px-4 sm:px-6">
             <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 <div class="reveal lg:col-span-4">
                     <div class="font-mono text-xs text-zinc-500 mb-2">04 — Client &amp; Agency Note</div>
-                    <h2 id="heading-reference" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                    <h2 id="heading-reference" data-split-words class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
                         Working together
                     </h2>
                     <p class="text-zinc-400 text-sm mt-2 leading-relaxed">
@@ -1013,7 +1289,7 @@
                     </p>
                 </div>
 
-                <figure class="reveal lg:col-span-8 surface-card rounded-2xl p-7 sm:p-10">
+                <figure class="reveal lg:col-span-8 surface-card tilt-card rounded-2xl p-7 sm:p-10" style="--reveal-delay: 90ms;">
                     <blockquote class="text-zinc-100 text-lg sm:text-xl leading-[1.65] font-normal">
                         “Ramuel spent three years on our development team and proved indispensable. His reliability and honesty built trust, while his deep technical skill and critical-thinking mindset consistently turned complex problems into elegant solutions. I'd work with him again in a heartbeat.”
                     </blockquote>
@@ -1033,7 +1309,7 @@
             <div class="max-w-6xl mx-auto">
                 <div class="reveal mb-10 sm:mb-12">
                     <div class="font-mono text-xs text-zinc-500 mb-2">05 — Contact</div>
-                    <h2 id="heading-contact" class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
+                    <h2 id="heading-contact" data-split-words class="font-display font-bold text-2xl sm:text-3xl text-[#f2f2ee] tracking-tight">
                         Start a conversation
                     </h2>
                     <p class="text-zinc-400 text-sm sm:text-base mt-1.5 max-w-xl">
@@ -1067,51 +1343,51 @@
                                 <textarea id="message" name="message" rows="5" required placeholder="Share a few details about what you're working on..." class="w-full rounded-lg bg-white/[0.025] border border-white/10 focus:border-signal px-3.5 py-3 text-sm text-white placeholder-zinc-600 resize-y transition-colors"></textarea>
                             </div>
 
-                            <button type="submit" class="magnetic-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-sm">
-                                <span>Send message</span>
-                                <span aria-hidden="true">→</span>
+                            <button type="submit" class="magnetic-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#f2f2ee] hover:bg-white text-graphite-950 font-semibold text-sm group">
+                                <span class="btn-roll"><span class="btn-roll-track" data-text="Send message">Send message</span></span>
+                                <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                             </button>
                         </form>
                     </div>
 
                     <!-- Direct Contact Ledger (5 cols) -->
-                    <div class="reveal lg:col-span-5 flex flex-col justify-between surface-card rounded-2xl p-6 sm:p-8">
+                    <div class="reveal lg:col-span-5 flex flex-col justify-between surface-card rounded-2xl p-6 sm:p-8" style="--reveal-delay: 80ms;">
                         <div>
                             <h3 class="font-display font-bold text-lg text-[#f2f2ee] mb-1">Direct details</h3>
                             <p class="text-zinc-400 text-sm mb-6">Based in San Pedro, Laguna (GMT+8). Comfortable overlapping Australian, APAC, UK, and US schedules.</p>
 
                             <div class="divide-y divide-white/[0.07] border-t border-b border-white/[0.07] text-sm">
-                                <div class="py-3.5 flex items-center justify-between gap-3">
-                                    <div class="min-w-0">
+                                <div class="py-3.5 flex items-center justify-between gap-3 group">
+                                    <div class="min-w-0 transition-transform duration-200 group-hover:translate-x-1">
                                         <div class="font-mono text-[11px] text-zinc-500">Email</div>
                                         <a href="mailto:ramueltolentino@gmail.com" class="text-zinc-200 hover:text-white break-all">ramueltolentino@gmail.com</a>
                                     </div>
-                                    <button type="button" data-copy="ramueltolentino@gmail.com" class="px-2.5 py-1 rounded border border-white/12 hover:border-white/25 font-mono text-[11px] text-zinc-300 shrink-0">
+                                    <button type="button" data-copy="ramueltolentino@gmail.com" class="magnetic-btn px-2.5 py-1 rounded border border-white/12 hover:border-white/25 font-mono text-[11px] text-zinc-300 shrink-0">
                                         Copy
                                     </button>
                                 </div>
 
-                                <div class="py-3.5 flex items-center justify-between gap-3">
-                                    <div class="min-w-0">
+                                <div class="py-3.5 flex items-center justify-between gap-3 group">
+                                    <div class="min-w-0 transition-transform duration-200 group-hover:translate-x-1">
                                         <div class="font-mono text-[11px] text-zinc-500">LinkedIn</div>
                                         <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:text-white break-all">linkedin.com/in/ramuel-t-0b8325188</a>
                                     </div>
-                                    <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn" class="font-mono text-xs text-zinc-400 hover:text-white shrink-0">↗</a>
+                                    <a href="https://www.linkedin.com/in/ramuel-t-0b8325188/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn" class="font-mono text-xs text-zinc-400 hover:text-white shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</a>
                                 </div>
 
-                                <div class="py-3.5 flex items-center justify-between gap-3">
-                                    <div>
+                                <div class="py-3.5 flex items-center justify-between gap-3 group">
+                                    <div class="min-w-0 transition-transform duration-200 group-hover:translate-x-1">
                                         <div class="font-mono text-[11px] text-zinc-500">Phone</div>
                                         <a href="tel:+639471747470" class="text-zinc-200 hover:text-white">+63 947 174 7470</a>
                                     </div>
                                 </div>
 
-                                <div class="py-3.5 flex items-center justify-between gap-3">
-                                    <div>
+                                <div class="py-3.5 flex items-center justify-between gap-3 group">
+                                    <div class="min-w-0 transition-transform duration-200 group-hover:translate-x-1">
                                         <div class="font-mono text-[11px] text-zinc-500">Resume</div>
                                         <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-zinc-200 hover:text-white">View / Download 1-Page PDF</a>
                                     </div>
-                                    <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume PDF" class="font-mono text-xs text-zinc-400 hover:text-white">↗</a>
+                                    <a href="assets/Ramuel_Tolentino_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Resume PDF" class="font-mono text-xs text-zinc-400 hover:text-white shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</a>
                                 </div>
                             </div>
                         </div>
