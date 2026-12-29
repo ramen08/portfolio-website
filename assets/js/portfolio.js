@@ -554,7 +554,7 @@
                     const rect = img.getBoundingClientRect();
                     if (rect.bottom < 0 || rect.top > vh) continue;
                     const centerOffset = (rect.top + rect.height / 2 - vh / 2) / (vh / 2);
-                    const shift = (centerOffset * -10).toFixed(1);
+                    const shift = (centerOffset * -4.5).toFixed(1);
                     img.style.setProperty("--parallax-y", `${shift}px`);
                 }
             }
