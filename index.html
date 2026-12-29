@@ -427,27 +427,33 @@
         ------------------------------------------------------------------- */
         .btn-roll {
             position: relative;
-            display: inline-flex;
+            display: inline-block;
             overflow: hidden;
-            line-height: 1.25;
-            height: 1.25em;
+            vertical-align: top;
+            line-height: 1.35;
         }
 
         .btn-roll-track {
+            position: relative;
             display: block;
-            transition: transform 0.42s var(--ease-out-expo);
+            transition: transform 0.38s cubic-bezier(0.19, 1, 0.22, 1);
+            will-change: transform;
         }
 
         .btn-roll-track::after {
             content: attr(data-text);
-            display: block;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            width: 100%;
+            white-space: nowrap;
         }
 
         a:hover .btn-roll-track,
         button:hover .btn-roll-track,
         a:focus-visible .btn-roll-track,
         button:focus-visible .btn-roll-track {
-            transform: translate3d(0, -50%, 0);
+            transform: translate3d(0, -100%, 0);
         }
 
         /* -------------------------------------------------------------------
